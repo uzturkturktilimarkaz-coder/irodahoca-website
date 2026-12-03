@@ -1554,15 +1554,18 @@ animation-iteration-count: 6;
   }
   step('view');
 
-  document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (done.click) return;
-      step('click');
-      var id = sid + '-enroll';
-      try { if (typeof fbq === 'function') fbq('trackCustom', 'EnrollClick', { content_name: SOURCE }, { eventID: id }); } catch (e) {}
-      post('/api/track', { event_name: 'EnrollClick', event_id: id, source: SOURCE, source_url: location.href, fbp: cookie('_fbp'), fbc: cookie('_fbc') });
-    });
-  });
+  /* /bot/ sahifalarda tugma bosilganda botni ochuvchi skript bosishni o'zida
+   * to'xtatadi (stopImmediatePropagation) — shu sabab tugmaning o'z tinglovchisi
+   * ishlamay, "Kursga yozilish" bosilishi hech qayerga yozilmasdi. Endi bosish
+   * hujjat darajasida, bot skriptidan OLDIN ushlanadi (2026-12-03). */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-open-modal]') : null;
+    if (!t || done.click) return;
+    step('click');
+    var id = sid + '-enroll';
+    try { if (typeof fbq === 'function') fbq('trackCustom', 'EnrollClick', { content_name: SOURCE }, { eventID: id }); } catch (e2) {}
+    post('/api/track', { event_name: 'EnrollClick', event_id: id, source: SOURCE, source_url: location.href, fbp: cookie('_fbp'), fbc: cookie('_fbc') });
+  }, true);
   var nameEl = document.getElementById('reg-name');
   var phoneEl = document.getElementById('reg-phone');
   function digits() { var d = String(phoneEl && phoneEl.value || '').replace(/\D/g, ''); if (d.length > 9 && d.indexOf('998') === 0) d = d.slice(3); return d; }
