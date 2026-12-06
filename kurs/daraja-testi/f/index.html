@@ -219,11 +219,11 @@
     <title>Turk tili darajangizni bepul aniqlang | UZTURK</title>
 
     <style>
-@font-face{font-family:'Bebas Neue';src:url(/xfonts/bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:'Bebas Neue';src:url(/xfonts/bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+02BB-02BC,U+1E00-1EFF}
-@font-face{font-family:'Montserrat';font-weight:500;src:url(/xfonts/montserrat-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Montserrat';font-weight:700;src:url(/xfonts/montserrat-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Montserrat';font-weight:800;src:url(/xfonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Bebas Neue';font-display:block;src:url(/xfonts/bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Bebas Neue';font-display:block;src:url(/xfonts/bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+02BB-02BC,U+1E00-1EFF}
+@font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url(/xfonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(/xfonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url(/xfonts/montserrat-latin-800-normal.woff2) format('woff2')}
 body.fz{margin:0;background:#eef3ee}
 .fz,.fz *{box-sizing:border-box}
 .fz-pg{max-width:480px;margin:0 auto;font-family:Montserrat,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;overflow:hidden;
@@ -233,8 +233,8 @@ body.fz{margin:0;background:#eef3ee}
 .fz-pill i{width:8px;height:8px;border-radius:50%;background:#3fd352}
 .fz-h1{margin:12px 6px 0;font:400 40px/1 'Bebas Neue';text-transform:uppercase}
 .fz-h1{display:flex;flex-direction:column;align-items:center}.fz-ln{display:inline-block;white-space:nowrap;line-height:1.04}
-.fz-l1{color:#111}
-.fz-l2{margin-top:9px;color:#fff;background:#1FA22F;box-shadow:0 0 0 6px #1FA22F,0 10px 22px 4px rgba(31,162,47,.35);border-radius:3px;line-height:1.08}
+.fz-l1{color:#111;font-size:calc((min(100vw,480px) - 44px)*.1052)}
+.fz-l2{font-size:calc((min(100vw,480px) - 44px)*.1262);margin-top:9px;color:#fff;background:#1FA22F;box-shadow:0 0 0 6px #1FA22F,0 10px 22px 4px rgba(31,162,47,.35);border-radius:3px;line-height:1.08}
 .fz-sp{display:grid;grid-template-columns:47% 53%;align-items:center;min-height:350px;margin-top:14px}
 .fz-dl{padding-left:16px;position:relative;z-index:2}
 .fz-it{margin:0 0 13px;padding-left:10px;border-left:3px solid #1FA22F}
@@ -286,7 +286,7 @@ body.fz{margin:0;background:#eef3ee}
 </style>
     <script>window.__UZTURK_LP__ = 'kurs-daraja-testi:F'</script>
   
-<link rel="preload" as="image" href="/kurs/img/mantiya-rasm-444.webp" fetchpriority="high">
+<link rel="preload" href="/xfonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/xfonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/xfonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/kurs/img/mantiya-rasm-444.webp" fetchpriority="high">
 
 
 </head>
