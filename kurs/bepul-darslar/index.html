@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<!-- Shablon: scripts/build-kurs.mjs shu fayldan /kurs/<slug>/index.html yasaydi.
+     Dizayn webinar sahifalari bilan bitta tizimda: static-webinar/styles.css
+     + static-kurs/extra.css. -->
+<html lang="uz">
+  <head>
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- LCP rasm/shrift — pixel scriptidan OLDIN -->
+    <link rel="preconnect" href="https://www.facebook.com" />
+    <!-- Meta Pixel -->
+    <script>/**
+ * Meta Pixel bootstrap — static webinar sahifalari uchun (template.html + template-b.html).
+ *
+ * Maqsad: PageView DARHOL ketsin (Visit rate), lekin fbevents.js LCP ni bloklamasin.
+ *
+ *   1) PageView — 1x1 beacon (https://www.facebook.com/tr/). JS yuklanmaydi,
+ *      main thread band bo'lmaydi, sahifa ochilishi bilan Metaga yetadi.
+ *   2) fbevents.js — birinchi harakatdan keyin (yoki 8s idle). U faqat Lead
+ *      uchun kerak; modal ochilganda app.js darhol chaqiradi.
+ *   3) PageView fbq orqali TAKROR yuborilmaydi — beacon allaqachon hisoblangan.
+ *
+ * Xavfsizlik tarmog'i: server CAPI ham xuddi shu event_id bilan PageView/Lead
+ * yuboradi (server/index.js), shuning uchun beacon to'silsa ham event yo'qolmaydi.
+ */
+;(function () {
+  var PIXEL_ID = '2613961429062390'
+  window.__IRODA_WEBINAR_PIXEL_ID__ = PIXEL_ID
+  var path = location.pathname || ''
+  var testCode = ''
+  try {
+    var params = new URLSearchParams(location.search || '')
+    testCode = (params.get('test_event_code') || '').trim()
+    if (testCode) window.__IRODA_TEST_EVENT_CODE__ = testCode
+  } catch (e) {}
+
+  function irodaGenId() {
+    try {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID()
+    } catch (e) {}
+    return 'pv-' + Date.now() + '-' + Math.random().toString(16).slice(2)
+  }
+  var pvEventId = irodaGenId()
+  window.__IRODA_PV_EVENT_ID__ = pvEventId
+
+  window.__IRODA_EARLY_PV__ = path
+  window.__IRODA_PV_DONE__ = window.__IRODA_PV_DONE__ || {}
+  window.__IRODA_PV_DONE__[path] = 1
+  try {
+    sessionStorage.setItem('irodahoca_pv_' + path, '1')
+    sessionStorage.setItem('irodahoca_webinar_source', 'kurs-bepul-darslar')
+  } catch (e) {}
+
+  // Meta: _fbc / _fbp qiymatlari case-sensitive — decode/normalize QILINMAYDI.
+  function irodaReadCookie(name) {
+    try {
+      var m = document.cookie.match(
+        '(?:^|; )' +
+          name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') +
+          '=([^;]*)',
+      )
+      return m ? m[1] : ''
+    } catch (e) {
+      return ''
+    }
+  }
+  function irodaWriteCookie(name, value) {
+    try {
+      document.cookie =
+        name +
+        '=' +
+        value +
+        '; Max-Age=7776000; Path=/; SameSite=Lax' +
+        (location.protocol === 'https:' ? '; Secure' : '')
+    } catch (e) {}
+  }
+
+  // fbp/fbc — fbevents.js dan oldin o'zimiz yozamiz, beacon ularni olib ketadi.
+  ;(function ensureMetaCookies() {
+    var fbp = irodaReadCookie('_fbp')
+    if (!/^fb\.\d\.\d{10,}\.\d+/.test(fbp)) {
+      var idx = location.hostname.split('.').length - 1
+      if (idx < 1) idx = 1
+      irodaWriteCookie(
+        '_fbp',
+        'fb.' +
+          idx +
+          '.' +
+          Date.now() +
+          '.' +
+          String(Math.floor(Math.random() * 2147483646) + 1),
+      )
+    }
+    var fbc = irodaReadCookie('_fbc')
+    var fbclid = ''
+    try {
+      var query = String(location.search || '').replace(/^\?/, '')
+      var parts = query.split('&')
+      for (var i = 0; i < parts.length; i++) {
+        var eq = parts[i].indexOf('=')
+        if (eq > 0 && parts[i].slice(0, eq) === 'fbclid') {
+          fbclid = parts[i].slice(eq + 1)
+          break
+        }
+      }
+    } catch (e) {}
+    var clickFromCookie = String(fbc || '').split('.')[3] || ''
+    if (
+      fbclid &&
+      /^[A-Za-z0-9_-]+$/.test(fbclid) &&
+      clickFromCookie !== fbclid
+    ) {
+      irodaWriteCookie('_fbc', 'fb.1.' + Date.now() + '.' + fbclid)
+    }
+  })()
+
+  /* ---- 1) PageView beacon — sahifa ochilishi bilan, 0 ms main thread ---- */
+  ;(function irodaPageViewBeacon() {
+    try {
+      var q = [
+        'id=' + encodeURIComponent(PIXEL_ID),
+        'ev=PageView',
+        'dl=' + encodeURIComponent(location.href),
+        'rl=' + encodeURIComponent(document.referrer || ''),
+        'if=false',
+        'ts=' + Date.now(),
+        'sw=' + (screen && screen.width ? screen.width : 0),
+        'sh=' + (screen && screen.height ? screen.height : 0),
+        'eid=' + encodeURIComponent(pvEventId),
+      ]
+      // fbp/fbc birinchi tomon cookie — facebook.com so'roviga o'zimiz qo'shamiz
+      var fbp = irodaReadCookie('_fbp')
+      if (fbp) q.push('fbp=' + fbp)
+      var fbc = irodaReadCookie('_fbc')
+      if (fbc) q.push('fbc=' + fbc)
+      if (testCode) q.push('test_event_code=' + encodeURIComponent(testCode))
+
+      var px = new Image(1, 1)
+      px.referrerPolicy = 'no-referrer-when-downgrade'
+      px.src = 'https://www.facebook.com/tr/?' + q.join('&')
+      window.__IRODA_PV_BEACON__ = 1
+    } catch (e) {}
+  })()
+
+  /* ---- 2) fbq stub — chaqiruvlar navbatga tushadi (PageView bundan tashqari) ---- */
+  !(function (f, b, e, v, n, t, s) {
+    if (f.fbq) return
+    n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+    }
+    if (!f._fbq) f._fbq = n
+    n.push = n
+    n.loaded = !0
+    n.version = '2.0'
+    n.queue = []
+  })(window, document, 'script')
+
+  fbq.disablePushState = true
+  fbq('set', 'autoConfig', false, PIXEL_ID)
+  fbq('init', PIXEL_ID)
+  window.__IRODA_PIXEL_INITED__ = PIXEL_ID
+
+  /* ---- 3) fbevents.js — LCP dan keyin (harakat / idle / Lead oldidan) ---- */
+  /* ---- 3) fbevents.js YUKLANMAYDI (RAHBAR 2026-11-18: sayt juda yengil bo'lsin).
+     Barcha eventlar (Lead, EnrollClick) Facebook'ga to'g'ridan-to'g'ri yengil
+     signal bilan ketadi + serverdan (CAPI) xuddi shu event_id bilan — dedup. ---- */
+  function irodaSend(ev, custom, eid) {
+    try {
+      var q = ['id=' + encodeURIComponent(PIXEL_ID), 'ev=' + encodeURIComponent(ev),
+        'dl=' + encodeURIComponent(location.href), 'rl=' + encodeURIComponent(document.referrer || ''),
+        'if=false', 'ts=' + Date.now()]
+      if (eid) q.push('eid=' + encodeURIComponent(eid))
+      var fbp = irodaReadCookie('_fbp'); if (fbp) q.push('fbp=' + fbp)
+      var fbc = irodaReadCookie('_fbc'); if (fbc) q.push('fbc=' + fbc)
+      if (testCode) q.push('test_event_code=' + encodeURIComponent(testCode))
+      for (var k in custom || {}) q.push('cd[' + encodeURIComponent(k) + ']=' + encodeURIComponent(custom[k]))
+      var url = 'https://www.facebook.com/tr/?' + q.join('&')
+      if (navigator.sendBeacon && navigator.sendBeacon(url)) return
+      var px = new Image(1, 1); px.referrerPolicy = 'no-referrer-when-downgrade'; px.src = url
+    } catch (e) {}
+  }
+  function irodaFbq(args) {
+    var m = args[0], a = Array.prototype.slice.call(args, 1)
+    if (m === 'trackSingle') a = a.slice(1)
+    if (m !== 'track' && m !== 'trackSingle' && m !== 'trackCustom') return
+    if (a[0] === 'PageView') return // beacon allaqachon yuborgan
+    irodaSend(a[0], a[1], a[2] && a[2].eventID)
+  }
+  window.fbq.callMethod = function () { irodaFbq(arguments) }
+  var _q = window.fbq.queue || []; window.fbq.queue = []
+  for (var qi = 0; qi < _q.length; qi++) irodaFbq(_q[qi])
+  window.__IRODA_LOAD_FBEVENTS__ = function () {}
+
+})()
+</script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=2613961429062390&ev=PageView&noscript=1" /></noscript>
+    <!-- Server-side PageView (CAPI) — brauzer eventi bilan bir xil event_id, dedup -->
+    <script>(function(){try{var c=function(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''};
+    var b=JSON.stringify({event_name:'PageView',event_id:window.__IRODA_PV_EVENT_ID__||'',source:'kurs-bepul-darslar',source_url:location.href,fbp:c('_fbp'),fbc:c('_fbc')});
+    if(navigator.sendBeacon){navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}))}
+    else{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}}catch(e){}})();</script>
+
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://irodahoca.uz/kurs/bepul-darslar/" />
+    <meta name="description" content="Iroda hocadan 2 ta bepul turk tili videodarsi va turk tili sertifikatigacha 40 darslik aniq o‘quv reja — Telegramda." />
+    <meta
+      name="facebook-domain-verification"
+      content="kvcz5alci1v8my9rq40hobk7xcbum8"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://irodahoca.uz/kurs/bepul-darslar/" />
+    <meta property="og:title" content="Turk tili sertifikatigacha 40 darslik reja + 2 dars bepul | UZTURK" />
+    <meta property="og:description" content="Iroda hocadan 2 ta bepul turk tili videodarsi va turk tili sertifikatigacha 40 darslik aniq o‘quv reja — Telegramda." />
+    <meta property="og:image" content="https://irodahoca.uz/images/logo.png" />
+    <title>Turk tili — 2 dars bepul + 40 darslik reja | UZTURK</title>
+
+    <style>
+@font-face{font-family:'Bebas Neue';font-display:swap;src:url(/xfonts/bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Bebas Neue';font-display:swap;src:url(/xfonts/bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+02BB-02BC,U+1E00-1EFF}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(/xfonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(/xfonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(/xfonts/montserrat-latin-800-normal.woff2) format('woff2')}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#e9f3ea;font-family:Montserrat,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+.pg{max-width:480px;margin:0 auto;background:#F3FAF4;min-height:100vh;overflow:hidden}
+.hero{padding:14px 16px 22px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#1FA22F;border:1px solid #cfe8d2}
+.pill i{width:7px;height:7px;border-radius:50%;background:#1FA22F}
+h1{margin:10px 0 0;font:400 34px/1.04 'Bebas Neue',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+h1 .ln{display:block;white-space:nowrap} h1 .r{color:#E5262A} h1 .g{color:#1FA22F}
+.ph{position:relative;margin:8px auto 0;width:82%;max-width:330px}
+.ph:before{content:"";position:absolute;left:8%;right:8%;top:12%;aspect-ratio:1;border-radius:50%;background:#cdebd1}
+.ph img{position:relative;display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.card{position:absolute;z-index:2;right:-10%;bottom:16%;width:56%;text-align:left;background:rgba(255,255,255,.96);border-radius:14px;padding:9px 11px;box-shadow:0 10px 24px rgba(0,0,0,.14);border-left:4px solid #1FA22F}
+.card b{display:block;font:800 13px Montserrat}
+.card p{margin:4px 0 0;font:600 11px/1.45 Montserrat;color:#333} .card em{font-style:normal;color:#E5262A;font-weight:800}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;padding:18px 10px;border-radius:14px;background:linear-gradient(#1FA22F,#178a26);color:#fff;text-decoration:none;font:800 17px Montserrat;text-transform:uppercase;box-shadow:0 10px 24px rgba(31,162,47,.35)}
+.hint{margin-top:7px;font:500 11.5px Montserrat;color:#555}
+.bon{margin-top:12px;text-align:left;background:#fff;border:2px dashed #1FA22F;border-radius:16px;padding:10px 12px}
+.bt{font:800 14px Montserrat;color:#E5262A;margin-bottom:4px}
+.bi{display:flex;gap:10px;align-items:center;font:700 13.5px/1.25 Montserrat;padding:6px 0;border-top:1px solid #eef2ee}
+.bi:first-of-type{border-top:0} .bi span{font-size:22px}
+.how{padding:26px 16px 30px;background:#fff}
+h2{margin:0 0 16px;text-align:center;font:400 34px/1 'Bebas Neue';text-transform:uppercase} h2 em{font-style:normal;color:#1FA22F}
+.st{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;margin-bottom:22px}
+.sn{width:34px;height:34px;border-radius:50%;background:#E5262A;color:#fff;font:800 16px Montserrat;display:flex;align-items:center;justify-content:center}
+.sx b{display:block;font:800 15px/1.25 Montserrat} .sx span{display:block;font:500 13px/1.4 Montserrat;color:#555;margin-top:3px}
+.mk{grid-column:2;margin-top:8px;background:#DCE8D3;border-radius:14px;padding:0 10px 10px;overflow:hidden;font-size:12.5px}
+.tgh{margin:0 -10px 8px;background:#fff;padding:8px 12px;font:800 12px Montserrat;border-bottom:1px solid #e3e3e3}
+.startb{margin:46px 0 0;background:#fff;color:#2AABEE;text-align:center;font:800 14px Montserrat;padding:11px;border-radius:10px}
+.bub{background:#fff;border-radius:12px 12px 12px 4px;padding:8px 10px;margin-top:6px;max-width:88%}
+.bub img{display:block;width:100%;border-radius:8px;margin-bottom:6px} .bub p{margin:0;font:600 12px/1.35 Montserrat}
+.ib{margin-top:4px;max-width:88%;background:rgba(255,255,255,.65);text-align:center;border-radius:9px;padding:7px;font:700 12px Montserrat;color:#1f6f9f}
+.me{margin:6px 0 0 auto;width:max-content;max-width:80%;background:#EFFDDE;border-radius:12px 12px 4px 12px;padding:7px 10px;font:600 12px Montserrat}
+.fin{padding:0 16px 34px;background:#fff;text-align:center}
+</style>
+    <script>window.__UZTURK_LP__ = 'kurs-bepul-darslar'</script>
+  
+<link rel="preconnect" href="https://bot.irodahoca.uz"><link rel="preload" href="/xfonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/xfonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/xfonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/kurs/img/studio-oq-kuylak-524.webp" fetchpriority="high">
+
+
+</head>
+  <body data-source="kurs-bepul-darslar">
+    <main class="pg">
+<section class="hero">
+<div class="pill"><i></i>Bepul turk tili darslari</div>
+<h1 class="fit"><span class="ln">Turk tili sertifikatigacha</span><span class="ln r">40 darslik aniq o‘quv reja</span><span class="ln g">+ 2 ta dars bepul</span></h1>
+<div class="ph"><img src="/kurs/img/studio-oq-kuylak-524.webp" alt="Iroda Nasriddinova" fetchpriority="high">
+<div class="card"><b>Iroda Nasriddinova</b><p><em>6 yillik</em> tajriba · <em>C1</em> daraja<br><em>5000+</em> o‘quvchi</p></div></div>
+<a class="cta" href="#" data-open-modal><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6z"/></svg><span>Bepul darslarni olish</span></a>
+<div class="hint">↑ Bosing — darslar Telegram botda darhol ochiladi</div>
+<div class="bon"><div class="bt">🎁 Bonuslar:</div>
+<div class="bi"><span>🧠</span>Lug‘at o‘rganishning 13 ta texnikasi</div>
+<div class="bi"><span>🎓</span>Bepul darajani aniqlovchi test</div></div>
+</section>
+<section class="how"><h2>Darslarni qanday <em>olasiz?</em></h2><div class="st"><div class="sn">1</div><div class="sx"><b>«Bepul darslarni olish» tugmasini bosing</b><span>Telegram ochiladi — UZTURK boti.</span></div><div class="mk"><div class="tgh">UZTURK · Iroda hoca</div><div class="startb">START</div></div></div><div class="st"><div class="sn">2</div><div class="sx"><b>Botda «START» ni bosing</b><span>Bot darhol 40 darslik o‘quv rejani va 1-darsni yuboradi.</span></div><div class="mk"><div class="tgh">UZTURK · Iroda hoca</div><div class="bub"><img src="/kurs/img/bepul-dars-reja.webp" loading="lazy" alt=""><p>📘 Turk tili sertifikatigacha 40 darslik o‘quv reja</p></div><div class="bub"><p>🎬 1-videodars: «Turk tili alifbosi» (28 daqiqa)</p></div><div class="ib">▶️ 1-darsni ko‘rish</div></div></div><div class="st"><div class="sn">3</div><div class="sx"><b>«🎁 2-darsni olish» ni bosing</b><span>Ism va raqamingizni yozing — 2-dars «Merhaba» darhol keladi.</span></div><div class="mk"><div class="tgh">UZTURK · Iroda hoca</div><div class="bub"><p>🎁 2-videodars: «Merhaba» (31 daqiqa)</p></div><div class="ib">🎁 2-darsni olish</div><div class="me">Aziza Karimova</div><div class="me">90 123 45 67</div><div class="bub"><p>🎉 Mana 2-videodars: «Merhaba»</p></div><div class="ib">▶️ 2-darsni ko‘rish</div></div></div></section>
+<section class="fin"><a class="cta" href="#" data-open-modal><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6z"/></svg><span>Bepul darslarni olish</span></a></section>
+</main>
+
+    
+    <script>/* Voronka (RAHBAR 2026-11-17 tasdiqlagan): kirdi → «Kursga yozilish»
+ * bosildi → ism yozildi → raqam yozildi → yuborildi. Har qadam sahifa
+ * ochilishiga BIR marta. Meta'ga faqat EnrollClick ketadi (custom event),
+ * qolganlari o'zimizning serverda. Ko'rinish o'zgarmaydi. */
+(function () {
+  'use strict';
+  var SOURCE = 'kurs-bepul-darslar';
+  var CLARITY_ID = '';
+  var sid = '';
+  try { sid = crypto.randomUUID(); } catch (e) {}
+  if (!sid) sid = 's-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+  var q = new URLSearchParams(location.search);
+  var adId = q.get('ad_id') || q.get('utm_content') || '';
+  var done = {};
+  function post(url, obj) {
+    var b = JSON.stringify(obj);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([b], { type: 'application/json' }))) return;
+    } catch (e) {}
+    try { fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: b, keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  function step(name) {
+    if (done[name]) return;
+    done[name] = 1;
+    post('/api/funnel', { step: name, sid: sid, source: SOURCE, path: location.pathname, ad_id: adId });
+  }
+  function cookie(n) {
+    var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)');
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  step('view');
+
+  /* /bot/ sahifalarda tugma bosilganda botni ochuvchi skript bosishni o'zida
+   * to'xtatadi (stopImmediatePropagation) — shu sabab tugmaning o'z tinglovchisi
+   * ishlamay, "Kursga yozilish" bosilishi hech qayerga yozilmasdi. Endi bosish
+   * hujjat darajasida, bot skriptidan OLDIN ushlanadi (2026-12-03). */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-open-modal]') : null;
+    if (!t || done.click) return;
+    step('click');
+    var id = sid + '-enroll';
+    try { if (typeof fbq === 'function') fbq('trackCustom', 'EnrollClick', { content_name: SOURCE }, { eventID: id }); } catch (e2) {}
+    post('/api/track', { event_name: 'EnrollClick', event_id: id, source: SOURCE, source_url: location.href, fbp: cookie('_fbp'), fbc: cookie('_fbc') });
+  }, true);
+  var nameEl = document.getElementById('reg-name');
+  var phoneEl = document.getElementById('reg-phone');
+  function digits() { var d = String(phoneEl && phoneEl.value || '').replace(/\D/g, ''); if (d.length > 9 && d.indexOf('998') === 0) d = d.slice(3); return d; }
+  if (nameEl) nameEl.addEventListener('input', function () { if (nameEl.value.trim().length >= 2) step('name'); });
+  if (phoneEl) phoneEl.addEventListener('input', function () { if (digits().length === 9) step('phone'); });
+  var form = document.getElementById('reg-form');
+  if (form) form.addEventListener('submit', function () {
+    if (nameEl && nameEl.value.trim().length >= 2 && digits().length === 9) step('submit');
+  });
+
+  /* Microsoft Clarity — sahifa to'liq chiqqandan keyin, visit rate'ga ta'sir qilmaydi */
+  if (CLARITY_ID) {
+    var loadClarity = function () {
+      setTimeout(function () {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', CLARITY_ID);
+        try { window.clarity('set', 'source', SOURCE); } catch (e) {}
+      }, 1500);
+    };
+    if (document.readyState === 'complete') loadClarity();
+    else window.addEventListener('load', loadClarity);
+  }
+})();
+</script>
+  <script>/* 3-yo'l sinovi (RAHBAR 2026-11-29): sahifa o'sha-o'sha, lekin «Kursga yozilish»
+ * forma ochmaydi — odam botga o'tadi, raqam botda olinadi.
+ * 2026-11-30: oraliq sahifa (bot.irodahoca.uz/r/saytbot) olib tashlandi. Sahifa
+ * ochilganda fbclid + reklama belgilari botning serveriga saqlanadi (/c/saytbot),
+ * qisqa belgi qaytadi; tugma bosilganda Telegram shu belgi bilan to'g'ridan-to'g'ri
+ * ochiladi. Server javob bermasa — eski oraliq sahifaga qaytadi. */
+(function () {
+  'use strict';
+  var HOST = 'https://bot.irodahoca.uz';
+  var BRIDGE = HOST + '/r/bepuldars';
+  var REG = HOST + '/c/bepuldars';
+  function fbclid() {
+    var q = new URLSearchParams(location.search);
+    var f = q.get('fbclid');
+    if (f) return f;
+    var m = document.cookie.match('(?:^|; )_fbc=([^;]*)');
+    if (m) { var p = decodeURIComponent(m[1]).split('.'); if (p.length >= 4) return p.slice(3).join('.'); }
+    return '';
+  }
+  function params() {
+    var q = new URLSearchParams(location.search), u = new URLSearchParams();
+    var f = fbclid(); if (f) u.set('fbclid', f);
+    var c = q.get('utm_campaign') || q.get('campaign_id'); if (c) u.set('utm_campaign', c);
+    var s = q.get('utm_term') || q.get('adset_id'); if (s) u.set('utm_adset', s);
+    var a = q.get('utm_content') || q.get('ad_id'); if (a) u.set('utm_ad', a);
+    return u;
+  }
+  var ready = null, pending = null;
+  try {
+    var ru = params(); ru.set('page', location.href.split('#')[0]);
+    pending = fetch(REG + '?' + ru.toString(), { keepalive: true })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.start && j.bot) ready = j; return ready; })
+      .catch(function () { return null; });
+  } catch (err) {}
+  function openTg(bot, start) {
+    var web = 'https://t.me/' + bot + '?start=' + start;
+    var app = /android/i.test(navigator.userAgent || '')
+      ? 'intent://resolve?domain=' + bot + '&start=' + start + '#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+      : 'tg://resolve?domain=' + bot + '&start=' + start;
+    location.href = app;
+    setTimeout(function () { if (!document.hidden) location.href = web; }, 1600);
+  }
+  function viaBridge() {
+    var u = params();
+    location.href = BRIDGE + (u.toString() ? '?' + u.toString() : '');
+  }
+  function go(e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-open-modal]') : null;
+    if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { if (typeof fbq === 'function') fbq('trackCustom', 'BotClick', { content_name: 'bepuldars' }); } catch (err) {}
+    if (ready) { setTimeout(function () { openTg(ready.bot, ready.start); }, 120); return; }
+    if (!pending) { setTimeout(viaBridge, 120); return; }
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; viaBridge(); } }, 1500);
+    pending.then(function (j) {
+      if (done) return; done = true; clearTimeout(timer);
+      if (j) openTg(j.bot, j.start); else viaBridge();
+    });
+  }
+  document.addEventListener('click', go, true);
+})();
+</script>
+<script>
+(function(){function f(){document.querySelectorAll('h1.fit').forEach(function(h){var w=h.clientWidth;
+h.querySelectorAll('.ln').forEach(function(l){l.style.fontSize='40px';var r=w/l.scrollWidth;l.style.fontSize=Math.floor(40*r*0.985*10)/10+'px'})})}
+f();if(document.fonts)document.fonts.ready.then(f);addEventListener('resize',f)})();
+</script>
+</body>
+</html>
