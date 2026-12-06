@@ -1097,149 +1097,121 @@ animation-iteration-count: 8;
 animation-iteration-count: 6;
 }
       :root {
-        --page-bg: #ffffff;
-        --accent: #1FA22F;
-        --accent-strong: #168024;
-        --note-bg: #dff3e2;
+        --page-bg: #EDF7D4;
+        --accent: #5E9C0A;
+        --accent-strong: #4f8308;
+        --note-bg: #C8E88A;
         --note-ring: #9BCB3F;
-        --w-accent: #1FA22F;
+        --w-accent: #5E9C0A;
         --w-note: #C8E88A;
         --w-page: #EDF7D4;
       }
     .dt-hint{margin:8px 0 0;text-align:center;font-size:12.5px;font-weight:600;color:#4b5b2a;opacity:.85}
+
 @font-face{font-family:'Bebas Neue';src:url(/xfonts/bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:'Bebas Neue';src:url(/xfonts/bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+02BB-02BC,U+1E00-1EFF}
 @font-face{font-family:'Montserrat';font-weight:500;src:url(/xfonts/montserrat-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Montserrat';font-weight:700;src:url(/xfonts/montserrat-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Montserrat';font-weight:800;src:url(/xfonts/montserrat-latin-800-normal.woff2) format('woff2')}
-.vh-pg{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);color:var(--tx);overflow:hidden;position:relative}
-.vh-top{padding:14px 14px 0;text-align:center;background:var(--topbg,transparent);position:relative;z-index:2}
-.vh-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font:800 12px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:var(--pillbg);color:var(--pilltx)}
-.vh-pill i{width:8px;height:8px;border-radius:50%;background:var(--dot,#1FA22F)}
-.vh-h1{margin:10px 0 0;font:400 40px/1 'Bebas Neue';text-transform:uppercase}
-.vh-h1 .vh-ln{display:block;white-space:nowrap;line-height:1.02}
-.vh-h1 .vh-l1{color:var(--h1)}.vh-h1 .vh-l2{color:var(--h2)}
-.vh-h1 .vh-l2 span{background:var(--h2bg,transparent);padding:0 .12em;border-radius:6px}
-.vh-sp{position:relative;display:grid;grid-template-columns:47% 53%;align-items:center;min-height:440px;margin-top:4px}
-.vh-dl{position:relative;z-index:2;padding:0 0 0 14px}
-.vh-it{margin:0 0 13px;padding-left:10px;border-left:3px solid var(--mk)}
-.vh-it b{display:block;font:800 16px/1.15 Montserrat;color:var(--itb)}
-.vh-it span{display:block;margin-top:3px;font:600 13px/1.3 Montserrat;color:var(--its)}
-.vh-chips{display:flex;gap:4px;margin-bottom:5px}.vh-chips i{font:400 21px/1 'Bebas Neue';font-style:normal;color:#fff;padding:4px 6px 2px;border-radius:6px}
-.vh-ph{position:relative;align-self:end;height:440px}
-.vh-ph:before{content:'';position:absolute;z-index:0;left:50%;bottom:30px;transform:translateX(-50%);width:105%;aspect-ratio:1;border-radius:var(--decor,50%);background:var(--circ)}
-.vh-ph img{position:absolute;z-index:1;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
-.vh-ph.vh-oq img{left:66%;height:92%}.vh-ph.vh-mrasm img{left:52%;height:92%}
-.vh-bot{padding:0 14px 22px;text-align:center;position:relative;z-index:3}
-.vh-cta{display:block;width:100%;margin-top:-6px;border:0;padding:17px 10px 15px;border-radius:14px;font:400 28px/1 'Bebas Neue';letter-spacing:.05em;color:var(--btx);background:var(--btn);box-shadow:var(--bsh)}
-.vh-hint{margin-top:7px;font:600 11.5px Montserrat;color:var(--its)}
-.vh-gift{display:flex;gap:10px;align-items:center;text-align:left;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--gbg);color:var(--gtx);border:1.5px solid var(--gbd)}
-.vh-gift .vh-gi{font-size:30px;line-height:1}.vh-gift small{display:block;font:600 11px Montserrat;opacity:.75}.vh-gift b{font:800 14px/1.25 Montserrat}
-.vh-pg{--bg:radial-gradient(70% 40% at 75% 55%,#1FA22F55,transparent),#0c0c0c;--tx:#fff;--pillbg:#1b1b1b;--pilltx:#fff;--h1:#fff;--h2:#3fd352;--mk:#1FA22F;--itb:#fff;--its:#bbb;--circ:#1FA22F33;--btn:linear-gradient(#f03a3e,#E5262A 60%,#b5161a);--btx:#fff;--bsh:0 10px 26px rgba(229,38,42,.45);--gbg:#151515;--gtx:#fff;--gbd:#2b5f31}.vh-pg{min-height:0;margin:0}.vh-pg .vh-cta{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.vh-pg .vh-cta:active{transform:translateY(2px)}
-@keyframes vhp{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}.vh-pg .vh-cta{animation:vhp 1.6s ease-in-out 6}
-.gift-wrap{padding-top:18px}
+body.fz{margin:0;background:#eef3ee}
+.fz,.fz *{box-sizing:border-box}
+.fz-pg{max-width:480px;margin:0 auto;font-family:Montserrat,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;overflow:hidden;
+ background:radial-gradient(70% 38% at 78% 42%,rgba(31,162,47,.22),transparent 70%),linear-gradient(180deg,#ffffff 0%,#f1f7f1 55%,#e7f1e8 100%)}
+.fz-top{padding:14px 16px 0;text-align:center}
+.fz-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font:800 12px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:#111;color:#fff}
+.fz-pill i{width:8px;height:8px;border-radius:50%;background:#3fd352}
+.fz-h1{margin:12px 6px 0;font:400 40px/1 'Bebas Neue';text-transform:uppercase}
+.fz-h1{display:flex;flex-direction:column;align-items:center}.fz-ln{display:inline-block;white-space:nowrap;line-height:1.04}
+.fz-l1{color:#111}
+.fz-l2{margin-top:9px;color:#fff;background:#1FA22F;box-shadow:0 0 0 6px #1FA22F,0 10px 22px 4px rgba(31,162,47,.35);border-radius:3px;line-height:1.08}
+.fz-sp{display:grid;grid-template-columns:47% 53%;align-items:center;min-height:420px;margin-top:6px}
+.fz-dl{padding-left:16px;position:relative;z-index:2}
+.fz-it{margin:0 0 13px;padding-left:10px;border-left:3px solid #1FA22F}
+.fz-it b{display:block;font:800 16px/1.15 Montserrat}
+.fz-it span{display:block;margin-top:3px;font:600 13px/1.3 Montserrat;color:#4b5563}
+.fz-chips{display:flex;gap:4px;margin-bottom:5px}.fz-chips i{font:400 21px/1 'Bebas Neue';font-style:normal;color:#fff;padding:4px 6px 2px;border-radius:6px}
+.fz-ph{position:relative;align-self:end;height:420px}
+.fz-ph:before{content:'';position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:105%;aspect-ratio:1;border-radius:50%;background:rgba(31,162,47,.16)}
+.fz-ph img{position:absolute;z-index:1;bottom:0;left:52%;transform:translateX(-50%);height:96%;width:auto;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+.fz-bot{padding:0 16px 22px;text-align:center;position:relative;z-index:3}
+.fz-on{display:block;text-align:center;margin:-34px 14px 0;padding:9px 12px 16px;border-radius:14px 14px 0 0;background:#111;color:#fff;font:700 13.5px/1.2 Montserrat;position:relative;z-index:1}
+.fz-on b{color:#3fd352;font-weight:800}
+.fz-cta{position:relative;z-index:2;display:block;width:100%;margin-top:-8px;border:0;cursor:pointer;padding:17px 10px 15px;border-radius:14px;font:400 28px/1 'Bebas Neue';letter-spacing:.05em;color:#fff;
+ background:linear-gradient(#f03a3e,#E5262A 60%,#b5161a);box-shadow:0 10px 26px rgba(229,38,42,.42);-webkit-tap-highlight-color:transparent;animation:fzp 1.6s ease-in-out 6}
+@keyframes fzp{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.fz-hint{margin-top:7px;font:600 11.5px Montserrat;color:#4b5563}
+.fz-gift{display:flex;gap:10px;align-items:center;text-align:left;margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1.5px dashed #E5262A}
+.fz-gift .gi{font-size:30px;line-height:1}.fz-gift small{display:block;font:600 11px Montserrat;color:#6b7280}.fz-gift b{font:800 15px/1.2 Montserrat}
+.fz-how{padding:26px 0 8px;background:#fff}
+.fz-how h2{margin:0 16px 4px;text-align:center;font:400 34px/1 'Bebas Neue';letter-spacing:.02em}
+.fz-how h2 em{font-style:normal;color:#1FA22F}
+.fz-how p.s{margin:0 16px 12px;text-align:center;font:600 12.5px Montserrat;color:#6b7280}
+.fz-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;scrollbar-width:none}
+.fz-car::-webkit-scrollbar{display:none}
+.fz-sl{flex:0 0 80%;scroll-snap-align:center;border-radius:20px;background:#f4f7f4;border:1px solid #e3ebe3;padding:12px;display:flex;flex-direction:column}
+.fz-st{display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.fz-st i{flex:none;width:32px;height:32px;border-radius:10px;background:#1FA22F;color:#fff;display:grid;place-items:center;font:400 22px 'Bebas Neue';font-style:normal}
+.fz-st b{font:800 14.5px/1.2 Montserrat}
+.fz-tg{flex:1;border-radius:14px;padding:10px 9px;min-height:270px;background:#cfe3c9 radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px) 0 0/14px 14px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+.fz-bar{margin:-10px -9px auto;padding:8px 10px;border-radius:14px 14px 0 0;background:#fff;display:flex;gap:8px;align-items:center;font:800 12.5px Montserrat}
+.fz-bar span{width:26px;height:26px;border-radius:50%;background:#E5262A;color:#fff;display:grid;place-items:center;font:400 15px 'Bebas Neue'}
+.fz-bar small{display:block;font:500 10px Montserrat;color:#1FA22F}
+.fz-m{max-width:92%;background:#fff;border-radius:12px 12px 12px 4px;padding:8px 10px;font:500 12px/1.4 Montserrat;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.fz-m.me{align-self:flex-end;background:#e2f7cb;border-radius:12px 12px 4px 12px}
+.fz-kb{display:flex;gap:5px;max-width:92%}.fz-kb span{flex:1;text-align:center;background:rgba(0,0,0,.28);color:#fff;border-radius:8px;padding:7px 4px;font:700 12px Montserrat}
+.fz-kb span.ok{background:#1FA22F}
+.fz-cert{align-self:center;width:94%;background:#fff;border:3px double #c9a227;border-radius:10px;padding:12px 10px;text-align:center}
+.fz-cert small{display:block;font:700 9.5px Montserrat;letter-spacing:.14em;color:#9a7b12}
+.fz-cert b{display:block;font:400 30px/1 'Bebas Neue';color:#111;margin:4px 0}
+.fz-cert em{display:inline-block;font:400 40px/1 'Bebas Neue';font-style:normal;color:#fff;background:#1FA22F;border-radius:8px;padding:4px 14px 1px}
+.fz-dots{display:flex;justify-content:center;gap:6px;padding:0 0 6px}.fz-dots i{width:7px;height:7px;border-radius:50%;background:#d1d5db;transition:.2s}.fz-dots i.on{width:20px;border-radius:4px;background:#1FA22F}
+.fz-end{padding:10px 16px 30px;background:#fff;text-align:center}
+
 </style>
     <script>window.__UZTURK_LP__ = 'kurs-daraja-testi:F'</script>
   <script>window.__H__='h0'</script>
-<script>(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.setAttribute('fetchpriority','high');if(window.__H__==='h4'){l.href='/kurs/img/studio-oq-kuylak-524.webp';l.setAttribute('imagesrcset','/kurs/img/studio-oq-kuylak-262.webp 262w, /kurs/img/studio-oq-kuylak-393.webp 393w, /kurs/img/studio-oq-kuylak-459.webp 459w, /kurs/img/studio-oq-kuylak-524.webp 524w');l.setAttribute('imagesizes','(min-width: 360px) 240px, 64vw')}else{l.href='/kurs/img/webinar-3-mantiya-584.webp';l.setAttribute('imagesrcset','/kurs/img/webinar-3-mantiya-292.webp 292w, /kurs/img/webinar-3-mantiya-438.webp 438w, /kurs/img/webinar-3-mantiya-511.webp 511w, /kurs/img/webinar-3-mantiya-584.webp 584w');l.setAttribute('imagesizes','(min-width: 341px) 292px, calc(90vw - 14px)')}document.head.appendChild(l)})()</script>
+<link rel="preload" as="image" href="/kurs/img/iroda-mantiya-cut.webp" fetchpriority="high">
 
 
 </head>
-  <body data-source="kurs-daraja-testi:F" style="background:#fff">
-    <main class="page a-page">
-      <div class="wrap">
-        <div class="top">
-          <div class="vh-pg"><div class="vh-top"><div class="vh-pill"><i></i>Bepul turk tili daraja testi</div>
-<h1 class="vh-h1"><span class="vh-ln vh-l1">Turk tili darajangiz qanday?</span><span class="vh-ln vh-l2"><span>Bepul testda bilib oling</span></span></h1></div>
-<div class="vh-sp"><div class="vh-dl"><div class="vh-it"><div class="vh-chips"><i style="background:#1FA22F">A1</i><i style="background:#E5262A">A2</i><i style="background:#1FA22F">B1</i><i style="background:#E5262A">B2</i></div><span>qaysi biri sizniki?</span></div><div class="vh-it"><b>Mutlaqo bepul</b><span>raqam so‘ralmaydi</span></div><div class="vh-it"><b>Natija darhol</b><span>test tugashi bilan</span></div><div class="vh-it"><b>Sertifikat</b><span>darajangizga qarab</span></div></div><div class="vh-ph vh-mrasm"><img src="/kurs/img/mantiya-rasm-592.webp" alt="Iroda Nasriddinova"></div></div>
-<div class="vh-bot"><button class="vh-cta" type="button" data-open-modal>Bepul darajani aniqlash ›››</button>
-<div class="vh-hint">↑ Bosing — test Telegramda ochiladi, raqam so‘ralmaydi</div>
-<div class="vh-gift"><div class="vh-gi">🎓</div><div><small>Test tugagach:</small><b>Darajangizga qarab sertifikat beramiz</b></div></div></div></div>
-<div class="gift-wrap">
-            <h2 class="a-section-title">
-              Nima uchun <span class="a-hl">test?</span>
-            </h2>
-          </div>
-        </div>
+  <body class="fz" data-source="kurs-daraja-testi:F">
+    <main class="fz-pg">
+ <div class="fz-top"><div class="fz-pill"><i></i>Bepul turk tili daraja testi</div>
+  <h1 class="fz-h1"><span class="fz-ln fz-l1">Turk tili darajangiz qanday?</span><span class="fz-ln fz-l2">Bepul testda bilib oling</span></h1></div>
+ <div class="fz-sp"><div class="fz-dl">
+   <div class="fz-it"><div class="fz-chips"><i style="background:#1FA22F">A1</i><i style="background:#E5262A">A2</i><i style="background:#1FA22F">B1</i><i style="background:#E5262A">B2</i></div><span>qaysi biri sizniki?</span></div>
+   <div class="fz-it"><b>Mutlaqo bepul</b><span>raqam so‘ralmaydi</span></div>
+   <div class="fz-it"><b>Natija darhol</b><span>test tugashi bilan</span></div>
+   <div class="fz-it"><b>Telefoningizda</b><span>har daraja ~5 daqiqa</span></div>
+  </div><div class="fz-ph"><img src="/kurs/img/iroda-mantiya-cut.webp" alt="Iroda Nasriddinova" fetchpriority="high"></div></div>
+ <div class="fz-bot"><div class="fz-on">🎓 Darajangizga qarab <b>sertifikat beramiz</b></div><button class="fz-cta" type="button" data-open-modal>Bepul darajani aniqlash ›››</button><div class="fz-hint">↑ Bosing — test Telegramda ochiladi, raqam so‘ralmaydi</div>
+  <div class="fz-gift"><div class="gi">🎁</div><div><small>Test ishlaganlarga:</small><b>10 ga yaqin bonus sovg‘alar</b></div></div></div>
+ <section class="fz-how"><h2>Test qanday <em>ishlanadi?</em></h2><p class="s">Botga kirgandan keyin — 5 qadam. Suring 👉</p>
+  <div class="fz-car" id="fzCar"><div class="fz-sl"><div class="fz-st"><i>1</i><b>Botni ochasiz va «Testni boshlash»ni bosasiz</b></div><div class="fz-tg"><div class="fz-bar"><span>UZ</span><div>UZTURK admin<small>bot</small></div></div><div class="fz-m">Assalomu alaykum! 👋
+Turk tili darajangizni bepul aniqlaymiz.
 
-        <div class="bottom">
-          <ul class="lp-why">
-            <li class="lp-why-item">
-              <span class="lp-why-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M8 3v4m8-4v4M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="m9 14 2 2 4-4"/></svg>
-              </span>
-              <div class="lp-why-body">
-                <p class="lp-why-title">Mutlaqo bepul va raqamsiz</p>
-                <p class="lp-why-text">Ro‘yxatdan o‘tish ham, telefon raqam ham so‘ralmaydi — shunchaki testni ishlaysiz.</p>
-              </div>
-            </li>
-            <li class="lp-why-item">
-              <span class="lp-why-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M16 5h3v2a3 3 0 0 1-3 3M8 5H5v2a3 3 0 0 0 3 3"/><path d="M12 13v4m-3 3h6"/></svg>
-              </span>
-              <div class="lp-why-body">
-                <p class="lp-why-title">Natijani darhol bilasiz</p>
-                <p class="lp-why-text">Test tugashi bilan bot darajangizni aytadi: A1, A2, B1 yoki B2.</p>
-              </div>
-            </li>
-            <li class="lp-why-item">
-              <span class="lp-why-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5"/></svg>
-              </span>
-              <div class="lp-why-body">
-                <p class="lp-why-title">Telefoningizda, bir necha daqiqada</p>
-                <p class="lp-why-text">Test Telegram botda ochiladi. Savollar oddiydan murakkabga qarab boradi.</p>
-              </div>
-            </li>
-            <li class="lp-why-item">
-              <span class="lp-why-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 8 4-1 7-4 7-8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <div class="lp-why-body">
-                <p class="lp-why-title">UZTURK o‘quv dasturi asosida</p>
-                <p class="lp-why-text">Savollar 40 darslik A1–B2 o‘quv rejamiz asosida tuzilgan — natija real darajangizni ko‘rsatadi.</p>
-              </div>
-            </li>
-            <li class="lp-why-item">
-              <span class="lp-why-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2.5"/></svg>
-              </span>
-              <div class="lp-why-body">
-                <p class="lp-why-title">Qayerdan boshlashni bilasiz</p>
-                <p class="lp-why-text">Noldan boshlash shartmi yoki davom ettirasizmi — natijangiz aniq ko‘rsatadi.</p>
-              </div>
-            </li>
-            <li class="lp-why-item">
-              <span class="lp-why-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7" r="3.5"/><path d="M17 11a3 3 0 1 0 0-6M21 19v-1a3.5 3.5 0 0 0-2.5-3.3"/></svg>
-              </span>
-              <div class="lp-why-body">
-                <p class="lp-why-title">Darajangizga qarab sertifikat beramiz</p>
-                <p class="lp-why-text">Test tugagach, A1, A2, B1 yoki B2 darajangiz yozilgan sertifikat olasiz.</p>
-              </div>
-            </li>
-          </ul>
+📝 Test A1 dan boshlanadi — har darajada 15 ta savol.
+⏱ Har daraja taxminan 5 daqiqa.
+🔒 Telefon raqam shart emas.</div><div class="fz-kb"><span class="ok">▶️ Testni boshlash</span></div></div></div><div class="fz-sl"><div class="fz-st"><i>2</i><b>Savollarga A, B, C yoki D tugmasi bilan javob berasiz</b></div><div class="fz-tg"><div class="fz-bar"><span>UZ</span><div>UZTURK admin<small>bot</small></div></div><div class="fz-m">📝 A1 darajasi · 3/15
 
-          <div class="urgency">
-            <div class="urgency-pill">
-              <span class="live-dot"></span>
-              Test hozir ochiq
-            </div>
-            <p class="a-urgency-copy">Tugmani bosing — Telegram ochiladi va test o‘sha yerda boshlanadi. Bepul, raqamsiz.</p>
-            <button type="button" class="a-cta" data-open-modal>
-              <span class="a-cta-sheen" aria-hidden="true"></span>
-              <span class="a-cta-label">Bepul darajani aniqlash</span>
-              <span class="a-cta-arrow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-                  <path d="M5 12h13M12 5.5 18.5 12 12 18.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </main>
+Ben öğrenci___ .
+
+A) -yim
+B) -sın
+C) -ler
+D) -dık</div><div class="fz-kb"><span class="ok">A</span><span>B</span><span>C</span><span>D</span></div></div></div><div class="fz-sl"><div class="fz-st"><i>3</i><b>Yaxshi yechsangiz — keyingi darajaga o‘tasiz</b></div><div class="fz-tg"><div class="fz-bar"><span>UZ</span><div>UZTURK admin<small>bot</small></div></div><div class="fz-m">📝 A1 darajasi testi tugadi: 14/15 (93%)</div>
+<div class="fz-m">🎉 Barakalla! A1 darajasini muvaffaqiyatli yechdingiz.
+
+A2 darajasi testini ham ishlaysizmi? Shunda darajangiz aniqroq chiqadi.</div><div class="fz-kb"><span class="ok">✅ Ha, A2 testini ishlayman</span></div></div></div><div class="fz-sl"><div class="fz-st"><i>4</i><b>Natijani darhol olasiz</b></div><div class="fz-tg"><div class="fz-bar"><span>UZ</span><div>UZTURK admin<small>bot</small></div></div><div class="fz-m">📊 Test natijangiz:
+
+✅ A1 — 14/15 (93%)
+✅ A2 — 13/15 (87%)
+➖ B1 — 8/15 (53%)
+
+🎯 Darajangiz: A2</div></div></div><div class="fz-sl"><div class="fz-st"><i>5</i><b>Darajangizga qarab sertifikat va bonuslar</b></div><div class="fz-tg"><div class="fz-bar"><span>UZ</span><div>UZTURK admin<small>bot</small></div></div><div class="fz-cert"><small>UZTURK · SERTIFIKAT</small><b>Turk tili darajasi</b><em>A2</em></div>
+<div class="fz-m">🎁 Tabriklaymiz! Sertifikatingiz va 10 ga yaqin bonus sovg‘alar tayyor.</div></div></div></div><div class="fz-dots" id="fzDots"><i></i><i></i><i></i><i></i><i></i></div></section>
+ <div class="fz-end"><button class="fz-cta" type="button" data-open-modal>Bepul darajani aniqlash ›››</button><div class="fz-hint">↑ Bosing — test Telegramda ochiladi, raqam so‘ralmaydi</div></div>
+</main>
 
     <div
       id="reg-modal"
@@ -1616,8 +1588,15 @@ animation-iteration-count: 6;
   document.addEventListener('click', go, true);
 })();
 </script>
-<script>(function(){function f(){document.querySelectorAll('.vh-h1').forEach(function(h){var w=h.clientWidth;
-h.querySelectorAll('.vh-ln').forEach(function(l){l.style.fontSize='40px';l.style.fontSize=Math.floor(40*w/l.scrollWidth*0.985*10)/10+'px'})})}
-f();if(document.fonts)document.fonts.ready.then(f);addEventListener('resize',f)})();</script>
+<script>(function(){function f(){document.querySelectorAll('.fz-h1').forEach(function(h){var w=h.clientWidth;
+h.querySelectorAll('.fz-ln').forEach(function(l){l.style.fontSize='40px';var sw=l.getBoundingClientRect().width;l.style.fontSize=(40*w/sw)+'px';
+var sw2=l.getBoundingClientRect().width;if(Math.abs(sw2-w)>0.5)l.style.fontSize=(parseFloat(l.style.fontSize)*w/sw2)+'px'})})}
+f();if(document.fonts)document.fonts.ready.then(f);addEventListener('resize',f);
+var c=document.getElementById('fzCar'),d=document.getElementById('fzDots').children,touched=false;
+function cur(){var s=c.children,best=0,bd=1e9;for(var i=0;i<s.length;i++){var x=Math.abs(s[i].offsetLeft-c.scrollLeft-16);if(x<bd){bd=x;best=i}}return best}
+function dots(){var k=cur();for(var i=0;i<d.length;i++)d[i].className=i===k?'on':''}
+c.addEventListener('scroll',dots,{passive:true});['touchstart','mousedown','wheel'].forEach(function(e){c.addEventListener(e,function(){touched=true},{passive:true})});dots();
+setInterval(function(){if(touched||document.hidden)return;var r=c.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+var k=(cur()+1)%c.children.length;c.scrollTo({left:c.children[k].offsetLeft-16,behavior:'smooth'})},3200)})();</script>
 </body>
 </html>
