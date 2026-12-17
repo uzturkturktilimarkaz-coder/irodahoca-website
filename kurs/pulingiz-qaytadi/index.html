@@ -1115,591 +1115,66 @@ animation-iteration-count: 6;
   <script>/* A/B (RAHBAR 2026-11-21): C = raqamni tasdiqlash oynasi, N = odatdagidek */
 (function(){var v='';try{v=localStorage.getItem('ab_cf')||''}catch(e){}if(v!=='C'&&v!=='N'){v=Math.random()<0.5?'C':'N';try{localStorage.setItem('ab_cf',v)}catch(e){}}window.__CF__=v})()</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/xfonts/bebas-neue-latin-400-normal.woff2" /><link rel="preload" as="font" type="font/woff2" crossorigin href="/xfonts/montserrat-latin-700-normal.woff2" /><link rel="preload" as="font" type="font/woff2" crossorigin href="/xfonts/montserrat-latin-800-normal.woff2" /><link rel="preload" as="font" type="font/woff2" crossorigin href="/xfonts/montserrat-latin-500-normal.woff2" />
-<style>
-@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(/xfonts/bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+<style>@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(/xfonts/bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(/xfonts/bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+02BB-02BC,U+1E00-1EFF}
 @font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url(/xfonts/montserrat-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url(/xfonts/montserrat-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(/xfonts/montserrat-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url(/xfonts/montserrat-latin-800-normal.woff2) format('woff2')}
-main.v1{--page:#e5e7eb;--bg:#141414;--tx:#fff;--ac:#dc2626;--mut:#a3a3a3;--pillbg:#262626;--pilltx:#e5e5e5;--pillbd:#404040;--circ:#7f1d1d;--btn:linear-gradient(#ef4444,#b91c1c);--btx:#fff;--bf:mt;--gbg:#1c1c1c;--gtx:#fff;--gbd:#7f1d1d}html[data-v="1"],html[data-v="1"] body{background:#141414!important;margin:0}main.v1 .z-pg{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
-main.v1 .z-hero{position:relative;padding:14px 16px 20px;text-align:center}
-main.v1 .z-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:var(--pillbg);color:var(--pilltx);border:1px solid var(--pillbd,transparent)}
-main.v1 .z-pill i{width:7px;height:7px;border-radius:50%;background:#22c55e}
-main.v1 .z-sname{font:400 30px/1 Script,cursive;color:var(--ac);margin:8px 0 -2px}
-main.v1 h1{margin:10px 0 0;line-height:1.02;color:var(--tx)}
-main.v1 h1.z-bb{font:400 39px/1.02 'Bebas Neue',sans-serif;letter-spacing:.01em;text-transform:uppercase}
-main.v1 h1.z-mt{font:800 25px/1.16 Montserrat,sans-serif;text-transform:uppercase}
-main.v1 h1 em{font-style:normal;color:var(--ac)}
-main.v1 h1 mark{background:var(--ac);color:#fff;padding:0 5px;border-radius:3px}
-main.v1 .z-sub{margin:8px auto 0;font:500 13px/1.35 Montserrat;color:var(--mut);max-width:330px}
-main.v1 .z-sub.z-box{background:var(--ac);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700}
-main.v1 .z-ph{position:relative;margin:10px auto 0;width:74%;max-width:300px}
-main.v1 .z-ph img{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-main.v1 .z-ph.z-cut img{max-height:330px;object-fit:cover;object-position:top}
-main.v1 .z-deco{position:absolute;z-index:0;left:50%;transform:translateX(-50%)}
-main.v1 .z-d-glow{width:120%;height:85%;top:10%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
-main.v1 .z-d-circle{width:92%;aspect-ratio:1;top:14%;border-radius:50%;background:var(--circ)}
-main.v1 .z-d-dash{width:96%;aspect-ratio:1;top:12%;border-radius:50%;background:var(--circ);outline:2px dashed var(--ac);outline-offset:6px}
-main.v1 .z-d-arch{width:86%;height:78%;top:16%;border-radius:200px 200px 0 0;background:var(--circ)}
-main.v1 .z-cta{position:relative;z-index:3;display:block;width:100%;margin:14px 0 0;border:0;cursor:pointer;padding:16px 10px 15px;border-radius:var(--br,14px);font:400 26px/1 'Bebas Neue';letter-spacing:.05em;color:var(--btx);background:var(--btn);box-shadow:var(--bsh,0 8px 22px rgba(0,0,0,.3));text-transform:uppercase}
-main.v1 .z-cta.z-mt{font:800 16px/1 Montserrat;letter-spacing:.02em;padding:19px 10px}
-main.v1 .z-hint{margin-top:7px;font:500 11.5px Montserrat;color:var(--mut)}
-main.v1 .z-hint.z-sc{font:400 22px Script;color:var(--tx)}
-main.v1 .z-gift{display:flex;gap:10px;align-items:center;text-align:left;margin-top:11px;padding:9px 12px;border-radius:14px;background:var(--gbg,#fff);color:var(--gtx,#0b1230);border:1px solid var(--gbd,transparent)}
-main.v1 .z-gift .z-gi{font-size:30px;line-height:1}
-main.v1 .z-gift small{display:block;font:600 11px Montserrat;opacity:.75}
-main.v1 .z-gift b{font:800 13.5px/1.25 Montserrat}
-main.v1 .z-on{position:relative;z-index:2;margin:-26px auto 0;width:84%;padding:8px 12px;border-radius:12px 12px 0 0;font:600 12px/1.3 Montserrat;background:var(--onbg,#fff);color:var(--ontx,#111)}
-main.v1 .z-on b{display:block;font:800 14px Montserrat}
-main.v1 .z-on.z-glass{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;margin-bottom:-6px}
-main.v1 .z-on.z-nm{width:auto;display:inline-block;padding:8px 22px;border-radius:12px;margin-bottom:-8px;font:400 22px Script}
-main.v1 .z-on.z-gf{width:auto;text-align:left;border-radius:16px;padding:12px 14px;margin:-20px 6px 0;font:600 12.5px/1.35 Montserrat}
-main.v1 .z-on.z-gf b{font:800 15px Montserrat}
-main.v1 .z-on.z-big{width:92%;margin-top:-80px;border-radius:16px;padding:11px 14px;text-align:left}
-main.v1 .z-on.z-big b{font:800 17px Montserrat}
-main.v1 .z-on.z-big li{margin:3px 0 0 16px}
-main.v1 .z-wrapbtn{background:#fff;border-radius:16px;padding:10px;margin-top:-18px;position:relative;z-index:3;color:#111;text-align:left}
-main.v1 .z-wrapbtn .z-cta{margin-top:8px}
-main.v1 .z-wrapbtn p{margin:0;font:700 13px/1.3 Montserrat;display:flex;gap:8px;align-items:center}
-main.v1 .z-wrapbtn s{font:400 24px 'Bebas Neue';color:#9ca3af}
-main.v1 .z-tg{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;padding:5px 10px;border-radius:12px;font:600 10.5px/1.15 Montserrat;white-space:nowrap}
-main.v1 .z-tg b{font:400 19px/1 'Bebas Neue'}
-main.v1 .z-tg.z-L{left:-12%}
-main.v1 .z-tg.z-R{right:-12%}
-main.v1 .z-t-white{background:#fff;color:#0b1230;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-main.v1 .z-t-white b{color:var(--ac)}
-main.v1 .z-t-red{background:var(--ac);color:#fff;border-radius:999px;flex-direction:row;gap:5px;padding:6px 11px;font:700 11px Montserrat}
-main.v1 .z-t-red b{font:800 11px Montserrat}
-main.v1 .z-t-red.z-L{transform:rotate(-8deg)}
-main.v1 .z-t-red.z-R{transform:rotate(7deg)}
-main.v1 .z-t-out{background:#fff;color:#4c1d95;border:1.5px solid #c4b5fd;transform:rotate(-6deg);font:700 11px Montserrat}
-main.v1 .z-t-out.z-R{transform:rotate(6deg)}
-main.v1 .z-t-out b{font:800 12px Montserrat;color:var(--ac)}
-main.v1 .z-t-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff;flex-direction:row;gap:6px;border-radius:999px;font:600 11px Montserrat}
-main.v1 .z-t-glass b{font:800 11px Montserrat;color:inherit}
-main.v1 .z-t-glass:not(.z-lt){background:rgba(15,23,42,.62)}
-main.v1 .z-t-glass.z-lt{background:rgba(255,255,255,.55);color:#1e3a8a;border-color:rgba(255,255,255,.9)}
-main.v1 .z-t-glass:before{content:'✓';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;font-size:9px}
-main.v1 .z-t-dark{background:rgba(10,6,30,.8);border:1px solid var(--ac);color:#fff;border-radius:6px;font:400 15px/1.05 'Bebas Neue';letter-spacing:.03em;text-align:left;align-items:flex-start}
-main.v1 .z-t-dark b{font:inherit;color:var(--ac)}
-main.v1 .z-t-badge{background:#fff;color:#111;border-radius:12px;flex-direction:row;gap:8px;text-align:left;align-items:center;font:600 10px/1.2 Montserrat;padding:6px 10px 6px 6px}
-main.v1 .z-t-badge .z-ic{width:30px;height:30px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#fff;font:400 15px 'Bebas Neue'}
-main.v1 .z-t-badge b{font:800 12px Montserrat;display:block}
-main.v1 .z-t-line{background:none;color:var(--tx);border-left:1.5px solid var(--ac);border-radius:0;align-items:flex-start;padding:1px 0 1px 7px;font:500 11px/1.25 Montserrat}
-main.v1 .z-t-line b{font:800 13px Montserrat;color:var(--ac)}
-main.v1 .z-t-line{background:rgba(0,0,0,.55);padding:3px 8px 3px 7px}
-main.v1 .z-t-line.z-L{left:-8%}
-main.v1 .z-t-line.z-R{right:-12%}
-main.v1 .z-ovname{position:absolute;z-index:3;left:50%;bottom:6%;transform:translateX(-50%);background:#fff;color:#0b1230;border-radius:12px;padding:6px 14px;font:800 14px Montserrat;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-main.v1 .z-ovname small{display:block;font:500 10.5px Montserrat;color:#475569}
-main.v1 .z-ovline{position:absolute;z-index:3;left:0;right:0;bottom:4%;font:500 11px/1.35 Montserrat;color:var(--tx)}
-main.v1 .z-ovline b{color:var(--ac)}
-main.v1 .z-bub{position:absolute;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:2px solid var(--ac)}
-main.v1 .z-frame{border:1px solid var(--ac);border-radius:6px;padding:12px 10px 10px;margin-top:10px}
-main.v1 .z-sp{display:grid;grid-template-columns:50% 50%;align-items:end;margin-top:12px;text-align:left}
-main.v1 .z-sp .z-ph{width:112%;margin:0 0 0 -8%}
-main.v1 .z-sp .z-dl{position:relative;z-index:2}
-main.v1 .z-lab{font:700 11px Montserrat;color:var(--mut);margin:0 0 6px}
-main.v1 .z-dl p{margin:0 0 8px;font:500 12px/1.32 Montserrat;color:var(--tx)}
-main.v1 .z-dl p b{color:var(--ac);font-weight:800}
-main.v1 .z-dl p{padding-left:9px;border-left:2px solid var(--ac)}
-main.v1 .z-timerless{height:4px}
-main.v1 .z-s2{padding:26px 16px 30px;background:var(--bg2,var(--bg));text-align:center}
-main.v1 .z-s2 h2{margin:0 0 14px;font:400 32px/1 'Bebas Neue';color:var(--tx2,var(--tx));letter-spacing:.02em}
-main.v1 .z-s2 h2 em{font-style:normal;color:var(--ac)}
-main.v1 .z-of{display:flex;gap:11px;align-items:center;text-align:left;margin:0 0 9px;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));color:var(--oftx,var(--tx));border:1px solid var(--ofbd,transparent)}
-main.v1 .z-of .z-n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ac);color:#fff;font:400 20px 'Bebas Neue'}
-main.v1 .z-of b{display:block;font:800 14px Montserrat}
-main.v1 .z-of span{font:500 12px/1.3 Montserrat;opacity:.8}
-main.v1{display:block;max-width:480px;margin:0 auto;background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-main.v1 *{box-sizing:border-box}
-main.v1 .z-cta{animation:tpzv1 1.6s ease-in-out infinite}
-@keyframes tpzv1{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){main.v1 .z-cta{animation:none}}
-main.v1 .z-gift{display:block;padding:10px 10px 10px}
-main.v1 .z-gift h3{margin:0 0 8px;display:flex;gap:6px;align-items:center;justify-content:center;font:800 min(3vw,13px)/1.2 Montserrat;white-space:nowrap}
-main.v1 .z-gift h3 i{font-style:normal;font-size:20px}
-main.v1 .z-g4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-main.v1 .z-g4 div{display:flex;gap:7px;align-items:flex-start;text-align:left;padding:8px;border-radius:11px;background:var(--g4bg,rgba(127,127,127,.12))}
-main.v1 .z-g4 i{font-style:normal;font-size:16px;line-height:1.1}
-main.v1 .z-g4 span{font:700 min(2.9vw,11.5px)/1.3 Montserrat}
-main.v1 .z-s2 .z-of span{display:block;margin-top:2px}
-main.v1 .z-s2 .z-note{margin:14px 0 0;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));border:1px solid var(--ofbd,transparent);font:600 13px/1.4 Montserrat;color:var(--oftx,var(--tx))}
-main.v1 h1.z-fit{white-space:nowrap}
-main.v1 h1.z-fit em{display:inline;font-size:inherit}
-main.v1 h1.z-fit .z-ln{display:block}
-main.v1 .z-info{position:relative;z-index:2;margin:8px 10px 2px;text-align:center;font:600 12.5px/1.35 Montserrat;color:var(--tx);opacity:.92}
-main.v1 .z-info b{font-weight:800}
-main.v1 .z-bonus{position:relative;z-index:2;margin:12px 4px 6px;padding:11px 12px 9px;border-radius:14px;background:var(--ofbg,rgba(127,127,127,.12));border:1.5px dashed var(--ac);text-align:left;color:var(--tx)}
-main.v1 .z-bonus h4{margin:0 0 7px;font:800 13.5px/1.2 Montserrat;color:var(--ac);text-align:center;text-transform:uppercase;letter-spacing:.02em}
-main.v1 .z-bonus p{margin:5px 0;display:flex;gap:8px;align-items:baseline;font:600 12.5px/1.35 Montserrat}
-main.v1 .z-bonus p b{color:var(--ac);white-space:nowrap;font-weight:800}
-main.v2{--page:#e5e7eb;--bg:radial-gradient(90% 50% at 50% 45%,#1e3a8a,#020617 75%);--tx:#fff;--ac:#fbbf24;--mut:#94a3b8;--pillbg:#fff;--pilltx:#0f172a;--glow:#3b82f6aa;--btn:linear-gradient(#3b82f6,#1d4ed8);--btx:#fff;--bsh:0 0 30px rgba(59,130,246,.7);--br:999px;--gbg:#0f172a;--gtx:#fff;--gbd:#1e3a8a;--ofbg:#0f172a;--ofbd:#1e3a8a;--bg2:#020617}html[data-v="2"],html[data-v="2"] body{background:radial-gradient(90% 50% at 50% 45%,#1e3a8a,#020617 75%)!important;margin:0}main.v2 .z-pg{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
-main.v2 .z-hero{position:relative;padding:14px 16px 20px;text-align:center}
-main.v2 .z-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:var(--pillbg);color:var(--pilltx);border:1px solid var(--pillbd,transparent)}
-main.v2 .z-pill i{width:7px;height:7px;border-radius:50%;background:#22c55e}
-main.v2 .z-sname{font:400 30px/1 Script,cursive;color:var(--ac);margin:8px 0 -2px}
-main.v2 h1{margin:10px 0 0;line-height:1.02;color:var(--tx)}
-main.v2 h1.z-bb{font:400 39px/1.02 'Bebas Neue',sans-serif;letter-spacing:.01em;text-transform:uppercase}
-main.v2 h1.z-mt{font:800 25px/1.16 Montserrat,sans-serif;text-transform:uppercase}
-main.v2 h1 em{font-style:normal;color:var(--ac)}
-main.v2 h1 mark{background:var(--ac);color:#fff;padding:0 5px;border-radius:3px}
-main.v2 .z-sub{margin:8px auto 0;font:500 13px/1.35 Montserrat;color:var(--mut);max-width:330px}
-main.v2 .z-sub.z-box{background:var(--ac);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700}
-main.v2 .z-ph{position:relative;margin:10px auto 0;width:74%;max-width:300px}
-main.v2 .z-ph img{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-main.v2 .z-ph.z-cut img{max-height:330px;object-fit:cover;object-position:top}
-main.v2 .z-deco{position:absolute;z-index:0;left:50%;transform:translateX(-50%)}
-main.v2 .z-d-glow{width:120%;height:85%;top:10%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
-main.v2 .z-d-circle{width:92%;aspect-ratio:1;top:14%;border-radius:50%;background:var(--circ)}
-main.v2 .z-d-dash{width:96%;aspect-ratio:1;top:12%;border-radius:50%;background:var(--circ);outline:2px dashed var(--ac);outline-offset:6px}
-main.v2 .z-d-arch{width:86%;height:78%;top:16%;border-radius:200px 200px 0 0;background:var(--circ)}
-main.v2 .z-cta{position:relative;z-index:3;display:block;width:100%;margin:14px 0 0;border:0;cursor:pointer;padding:16px 10px 15px;border-radius:var(--br,14px);font:400 26px/1 'Bebas Neue';letter-spacing:.05em;color:var(--btx);background:var(--btn);box-shadow:var(--bsh,0 8px 22px rgba(0,0,0,.3));text-transform:uppercase}
-main.v2 .z-cta.z-mt{font:800 16px/1 Montserrat;letter-spacing:.02em;padding:19px 10px}
-main.v2 .z-hint{margin-top:7px;font:500 11.5px Montserrat;color:var(--mut)}
-main.v2 .z-hint.z-sc{font:400 22px Script;color:var(--tx)}
-main.v2 .z-gift{display:flex;gap:10px;align-items:center;text-align:left;margin-top:11px;padding:9px 12px;border-radius:14px;background:var(--gbg,#fff);color:var(--gtx,#0b1230);border:1px solid var(--gbd,transparent)}
-main.v2 .z-gift .z-gi{font-size:30px;line-height:1}
-main.v2 .z-gift small{display:block;font:600 11px Montserrat;opacity:.75}
-main.v2 .z-gift b{font:800 13.5px/1.25 Montserrat}
-main.v2 .z-on{position:relative;z-index:2;margin:-26px auto 0;width:84%;padding:8px 12px;border-radius:12px 12px 0 0;font:600 12px/1.3 Montserrat;background:var(--onbg,#fff);color:var(--ontx,#111)}
-main.v2 .z-on b{display:block;font:800 14px Montserrat}
-main.v2 .z-on.z-glass{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;margin-bottom:-6px}
-main.v2 .z-on.z-nm{width:auto;display:inline-block;padding:8px 22px;border-radius:12px;margin-bottom:-8px;font:400 22px Script}
-main.v2 .z-on.z-gf{width:auto;text-align:left;border-radius:16px;padding:12px 14px;margin:-20px 6px 0;font:600 12.5px/1.35 Montserrat}
-main.v2 .z-on.z-gf b{font:800 15px Montserrat}
-main.v2 .z-on.z-big{width:92%;margin-top:-80px;border-radius:16px;padding:11px 14px;text-align:left}
-main.v2 .z-on.z-big b{font:800 17px Montserrat}
-main.v2 .z-on.z-big li{margin:3px 0 0 16px}
-main.v2 .z-wrapbtn{background:#fff;border-radius:16px;padding:10px;margin-top:-18px;position:relative;z-index:3;color:#111;text-align:left}
-main.v2 .z-wrapbtn .z-cta{margin-top:8px}
-main.v2 .z-wrapbtn p{margin:0;font:700 13px/1.3 Montserrat;display:flex;gap:8px;align-items:center}
-main.v2 .z-wrapbtn s{font:400 24px 'Bebas Neue';color:#9ca3af}
-main.v2 .z-tg{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;padding:5px 10px;border-radius:12px;font:600 10.5px/1.15 Montserrat;white-space:nowrap}
-main.v2 .z-tg b{font:400 19px/1 'Bebas Neue'}
-main.v2 .z-tg.z-L{left:-12%}
-main.v2 .z-tg.z-R{right:-12%}
-main.v2 .z-t-white{background:#fff;color:#0b1230;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-main.v2 .z-t-white b{color:var(--ac)}
-main.v2 .z-t-red{background:var(--ac);color:#fff;border-radius:999px;flex-direction:row;gap:5px;padding:6px 11px;font:700 11px Montserrat}
-main.v2 .z-t-red b{font:800 11px Montserrat}
-main.v2 .z-t-red.z-L{transform:rotate(-8deg)}
-main.v2 .z-t-red.z-R{transform:rotate(7deg)}
-main.v2 .z-t-out{background:#fff;color:#4c1d95;border:1.5px solid #c4b5fd;transform:rotate(-6deg);font:700 11px Montserrat}
-main.v2 .z-t-out.z-R{transform:rotate(6deg)}
-main.v2 .z-t-out b{font:800 12px Montserrat;color:var(--ac)}
-main.v2 .z-t-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff;flex-direction:row;gap:6px;border-radius:999px;font:600 11px Montserrat}
-main.v2 .z-t-glass b{font:800 11px Montserrat;color:inherit}
-main.v2 .z-t-glass:not(.z-lt){background:rgba(15,23,42,.62)}
-main.v2 .z-t-glass.z-lt{background:rgba(255,255,255,.55);color:#1e3a8a;border-color:rgba(255,255,255,.9)}
-main.v2 .z-t-glass:before{content:'✓';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;font-size:9px}
-main.v2 .z-t-dark{background:rgba(10,6,30,.8);border:1px solid var(--ac);color:#fff;border-radius:6px;font:400 15px/1.05 'Bebas Neue';letter-spacing:.03em;text-align:left;align-items:flex-start}
-main.v2 .z-t-dark b{font:inherit;color:var(--ac)}
-main.v2 .z-t-badge{background:#fff;color:#111;border-radius:12px;flex-direction:row;gap:8px;text-align:left;align-items:center;font:600 10px/1.2 Montserrat;padding:6px 10px 6px 6px}
-main.v2 .z-t-badge .z-ic{width:30px;height:30px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#fff;font:400 15px 'Bebas Neue'}
-main.v2 .z-t-badge b{font:800 12px Montserrat;display:block}
-main.v2 .z-t-line{background:none;color:var(--tx);border-left:1.5px solid var(--ac);border-radius:0;align-items:flex-start;padding:1px 0 1px 7px;font:500 11px/1.25 Montserrat}
-main.v2 .z-t-line b{font:800 13px Montserrat;color:var(--ac)}
-main.v2 .z-t-line{background:rgba(0,0,0,.55);padding:3px 8px 3px 7px}
-main.v2 .z-t-line.z-L{left:-8%}
-main.v2 .z-t-line.z-R{right:-12%}
-main.v2 .z-ovname{position:absolute;z-index:3;left:50%;bottom:6%;transform:translateX(-50%);background:#fff;color:#0b1230;border-radius:12px;padding:6px 14px;font:800 14px Montserrat;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-main.v2 .z-ovname small{display:block;font:500 10.5px Montserrat;color:#475569}
-main.v2 .z-ovline{position:absolute;z-index:3;left:0;right:0;bottom:4%;font:500 11px/1.35 Montserrat;color:var(--tx)}
-main.v2 .z-ovline b{color:var(--ac)}
-main.v2 .z-bub{position:absolute;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:2px solid var(--ac)}
-main.v2 .z-frame{border:1px solid var(--ac);border-radius:6px;padding:12px 10px 10px;margin-top:10px}
-main.v2 .z-sp{display:grid;grid-template-columns:50% 50%;align-items:end;margin-top:12px;text-align:left}
-main.v2 .z-sp .z-ph{width:112%;margin:0 0 0 -8%}
-main.v2 .z-sp .z-dl{position:relative;z-index:2}
-main.v2 .z-lab{font:700 11px Montserrat;color:var(--mut);margin:0 0 6px}
-main.v2 .z-dl p{margin:0 0 8px;font:500 12px/1.32 Montserrat;color:var(--tx)}
-main.v2 .z-dl p b{color:var(--ac);font-weight:800}
-main.v2 .z-dl p{padding-left:9px;border-left:2px solid var(--ac)}
-main.v2 .z-timerless{height:4px}
-main.v2 .z-s2{padding:26px 16px 30px;background:var(--bg2,var(--bg));text-align:center}
-main.v2 .z-s2 h2{margin:0 0 14px;font:400 32px/1 'Bebas Neue';color:var(--tx2,var(--tx));letter-spacing:.02em}
-main.v2 .z-s2 h2 em{font-style:normal;color:var(--ac)}
-main.v2 .z-of{display:flex;gap:11px;align-items:center;text-align:left;margin:0 0 9px;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));color:var(--oftx,var(--tx));border:1px solid var(--ofbd,transparent)}
-main.v2 .z-of .z-n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ac);color:#fff;font:400 20px 'Bebas Neue'}
-main.v2 .z-of b{display:block;font:800 14px Montserrat}
-main.v2 .z-of span{font:500 12px/1.3 Montserrat;opacity:.8}
-main.v2{display:block;max-width:480px;margin:0 auto;background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-main.v2 *{box-sizing:border-box}
-main.v2 .z-cta{animation:tpzv2 1.6s ease-in-out infinite}
-@keyframes tpzv2{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){main.v2 .z-cta{animation:none}}
-main.v2 .z-gift{display:block;padding:10px 10px 10px}
-main.v2 .z-gift h3{margin:0 0 8px;display:flex;gap:6px;align-items:center;justify-content:center;font:800 min(3vw,13px)/1.2 Montserrat;white-space:nowrap}
-main.v2 .z-gift h3 i{font-style:normal;font-size:20px}
-main.v2 .z-g4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-main.v2 .z-g4 div{display:flex;gap:7px;align-items:flex-start;text-align:left;padding:8px;border-radius:11px;background:var(--g4bg,rgba(127,127,127,.12))}
-main.v2 .z-g4 i{font-style:normal;font-size:16px;line-height:1.1}
-main.v2 .z-g4 span{font:700 min(2.9vw,11.5px)/1.3 Montserrat}
-main.v2 .z-s2 .z-of span{display:block;margin-top:2px}
-main.v2 .z-s2 .z-note{margin:14px 0 0;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));border:1px solid var(--ofbd,transparent);font:600 13px/1.4 Montserrat;color:var(--oftx,var(--tx))}
-main.v2 h1.z-fit{white-space:nowrap}
-main.v2 h1.z-fit em{display:inline;font-size:inherit}
-main.v2 h1.z-fit .z-ln{display:block}
-main.v2 .z-info{position:relative;z-index:2;margin:8px 10px 2px;text-align:center;font:600 12.5px/1.35 Montserrat;color:var(--tx);opacity:.92}
-main.v2 .z-info b{font-weight:800}
-main.v2 .z-bonus{position:relative;z-index:2;margin:12px 4px 6px;padding:11px 12px 9px;border-radius:14px;background:var(--ofbg,rgba(127,127,127,.12));border:1.5px dashed var(--ac);text-align:left;color:var(--tx)}
-main.v2 .z-bonus h4{margin:0 0 7px;font:800 13.5px/1.2 Montserrat;color:var(--ac);text-align:center;text-transform:uppercase;letter-spacing:.02em}
-main.v2 .z-bonus p{margin:5px 0;display:flex;gap:8px;align-items:baseline;font:600 12.5px/1.35 Montserrat}
-main.v2 .z-bonus p b{color:var(--ac);white-space:nowrap;font-weight:800}
-main.v3{--page:#e5e7eb;--bg:#f3f4f6;--tx:#111;--ac:#9f1239;--mut:#6b7280;--pillbg:#e5e7eb;--pilltx:#111;--btn:#9f1239;--btx:#fff;--br:16px;--gbg:#fff;--gbd:#fecdd3;--ofbg:#fff;--ofbd:#e5e7eb}html[data-v="3"],html[data-v="3"] body{background:#f3f4f6!important;margin:0}main.v3 .z-pg{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
-main.v3 .z-hero{position:relative;padding:14px 16px 20px;text-align:center}
-main.v3 .z-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:var(--pillbg);color:var(--pilltx);border:1px solid var(--pillbd,transparent)}
-main.v3 .z-pill i{width:7px;height:7px;border-radius:50%;background:#22c55e}
-main.v3 .z-sname{font:400 30px/1 Script,cursive;color:var(--ac);margin:8px 0 -2px}
-main.v3 h1{margin:10px 0 0;line-height:1.02;color:var(--tx)}
-main.v3 h1.z-bb{font:400 39px/1.02 'Bebas Neue',sans-serif;letter-spacing:.01em;text-transform:uppercase}
-main.v3 h1.z-mt{font:800 25px/1.16 Montserrat,sans-serif;text-transform:uppercase}
-main.v3 h1 em{font-style:normal;color:var(--ac)}
-main.v3 h1 mark{background:var(--ac);color:#fff;padding:0 5px;border-radius:3px}
-main.v3 .z-sub{margin:8px auto 0;font:500 13px/1.35 Montserrat;color:var(--mut);max-width:330px}
-main.v3 .z-sub.z-box{background:var(--ac);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700}
-main.v3 .z-ph{position:relative;margin:10px auto 0;width:74%;max-width:300px}
-main.v3 .z-ph img{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-main.v3 .z-ph.z-cut img{max-height:330px;object-fit:cover;object-position:top}
-main.v3 .z-deco{position:absolute;z-index:0;left:50%;transform:translateX(-50%)}
-main.v3 .z-d-glow{width:120%;height:85%;top:10%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
-main.v3 .z-d-circle{width:92%;aspect-ratio:1;top:14%;border-radius:50%;background:var(--circ)}
-main.v3 .z-d-dash{width:96%;aspect-ratio:1;top:12%;border-radius:50%;background:var(--circ);outline:2px dashed var(--ac);outline-offset:6px}
-main.v3 .z-d-arch{width:86%;height:78%;top:16%;border-radius:200px 200px 0 0;background:var(--circ)}
-main.v3 .z-cta{position:relative;z-index:3;display:block;width:100%;margin:14px 0 0;border:0;cursor:pointer;padding:16px 10px 15px;border-radius:var(--br,14px);font:400 26px/1 'Bebas Neue';letter-spacing:.05em;color:var(--btx);background:var(--btn);box-shadow:var(--bsh,0 8px 22px rgba(0,0,0,.3));text-transform:uppercase}
-main.v3 .z-cta.z-mt{font:800 16px/1 Montserrat;letter-spacing:.02em;padding:19px 10px}
-main.v3 .z-hint{margin-top:7px;font:500 11.5px Montserrat;color:var(--mut)}
-main.v3 .z-hint.z-sc{font:400 22px Script;color:var(--tx)}
-main.v3 .z-gift{display:flex;gap:10px;align-items:center;text-align:left;margin-top:11px;padding:9px 12px;border-radius:14px;background:var(--gbg,#fff);color:var(--gtx,#0b1230);border:1px solid var(--gbd,transparent)}
-main.v3 .z-gift .z-gi{font-size:30px;line-height:1}
-main.v3 .z-gift small{display:block;font:600 11px Montserrat;opacity:.75}
-main.v3 .z-gift b{font:800 13.5px/1.25 Montserrat}
-main.v3 .z-on{position:relative;z-index:2;margin:-26px auto 0;width:84%;padding:8px 12px;border-radius:12px 12px 0 0;font:600 12px/1.3 Montserrat;background:var(--onbg,#fff);color:var(--ontx,#111)}
-main.v3 .z-on b{display:block;font:800 14px Montserrat}
-main.v3 .z-on.z-glass{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;margin-bottom:-6px}
-main.v3 .z-on.z-nm{width:auto;display:inline-block;padding:8px 22px;border-radius:12px;margin-bottom:-8px;font:400 22px Script}
-main.v3 .z-on.z-gf{width:auto;text-align:left;border-radius:16px;padding:12px 14px;margin:-20px 6px 0;font:600 12.5px/1.35 Montserrat}
-main.v3 .z-on.z-gf b{font:800 15px Montserrat}
-main.v3 .z-on.z-big{width:92%;margin-top:-80px;border-radius:16px;padding:11px 14px;text-align:left}
-main.v3 .z-on.z-big b{font:800 17px Montserrat}
-main.v3 .z-on.z-big li{margin:3px 0 0 16px}
-main.v3 .z-wrapbtn{background:#fff;border-radius:16px;padding:10px;margin-top:-18px;position:relative;z-index:3;color:#111;text-align:left}
-main.v3 .z-wrapbtn .z-cta{margin-top:8px}
-main.v3 .z-wrapbtn p{margin:0;font:700 13px/1.3 Montserrat;display:flex;gap:8px;align-items:center}
-main.v3 .z-wrapbtn s{font:400 24px 'Bebas Neue';color:#9ca3af}
-main.v3 .z-tg{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;padding:5px 10px;border-radius:12px;font:600 10.5px/1.15 Montserrat;white-space:nowrap}
-main.v3 .z-tg b{font:400 19px/1 'Bebas Neue'}
-main.v3 .z-tg.z-L{left:-12%}
-main.v3 .z-tg.z-R{right:-12%}
-main.v3 .z-t-white{background:#fff;color:#0b1230;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-main.v3 .z-t-white b{color:var(--ac)}
-main.v3 .z-t-red{background:var(--ac);color:#fff;border-radius:999px;flex-direction:row;gap:5px;padding:6px 11px;font:700 11px Montserrat}
-main.v3 .z-t-red b{font:800 11px Montserrat}
-main.v3 .z-t-red.z-L{transform:rotate(-8deg)}
-main.v3 .z-t-red.z-R{transform:rotate(7deg)}
-main.v3 .z-t-out{background:#fff;color:#4c1d95;border:1.5px solid #c4b5fd;transform:rotate(-6deg);font:700 11px Montserrat}
-main.v3 .z-t-out.z-R{transform:rotate(6deg)}
-main.v3 .z-t-out b{font:800 12px Montserrat;color:var(--ac)}
-main.v3 .z-t-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff;flex-direction:row;gap:6px;border-radius:999px;font:600 11px Montserrat}
-main.v3 .z-t-glass b{font:800 11px Montserrat;color:inherit}
-main.v3 .z-t-glass:not(.z-lt){background:rgba(15,23,42,.62)}
-main.v3 .z-t-glass.z-lt{background:rgba(255,255,255,.55);color:#1e3a8a;border-color:rgba(255,255,255,.9)}
-main.v3 .z-t-glass:before{content:'✓';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;font-size:9px}
-main.v3 .z-t-dark{background:rgba(10,6,30,.8);border:1px solid var(--ac);color:#fff;border-radius:6px;font:400 15px/1.05 'Bebas Neue';letter-spacing:.03em;text-align:left;align-items:flex-start}
-main.v3 .z-t-dark b{font:inherit;color:var(--ac)}
-main.v3 .z-t-badge{background:#fff;color:#111;border-radius:12px;flex-direction:row;gap:8px;text-align:left;align-items:center;font:600 10px/1.2 Montserrat;padding:6px 10px 6px 6px}
-main.v3 .z-t-badge .z-ic{width:30px;height:30px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#fff;font:400 15px 'Bebas Neue'}
-main.v3 .z-t-badge b{font:800 12px Montserrat;display:block}
-main.v3 .z-t-line{background:none;color:var(--tx);border-left:1.5px solid var(--ac);border-radius:0;align-items:flex-start;padding:1px 0 1px 7px;font:500 11px/1.25 Montserrat}
-main.v3 .z-t-line b{font:800 13px Montserrat;color:var(--ac)}
-main.v3 .z-t-line{background:rgba(0,0,0,.55);padding:3px 8px 3px 7px}
-main.v3 .z-t-line.z-L{left:-8%}
-main.v3 .z-t-line.z-R{right:-12%}
-main.v3 .z-ovname{position:absolute;z-index:3;left:50%;bottom:6%;transform:translateX(-50%);background:#fff;color:#0b1230;border-radius:12px;padding:6px 14px;font:800 14px Montserrat;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-main.v3 .z-ovname small{display:block;font:500 10.5px Montserrat;color:#475569}
-main.v3 .z-ovline{position:absolute;z-index:3;left:0;right:0;bottom:4%;font:500 11px/1.35 Montserrat;color:var(--tx)}
-main.v3 .z-ovline b{color:var(--ac)}
-main.v3 .z-bub{position:absolute;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:2px solid var(--ac)}
-main.v3 .z-frame{border:1px solid var(--ac);border-radius:6px;padding:12px 10px 10px;margin-top:10px}
-main.v3 .z-sp{display:grid;grid-template-columns:50% 50%;align-items:end;margin-top:12px;text-align:left}
-main.v3 .z-sp .z-ph{width:112%;margin:0 0 0 -8%}
-main.v3 .z-sp .z-dl{position:relative;z-index:2}
-main.v3 .z-lab{font:700 11px Montserrat;color:var(--mut);margin:0 0 6px}
-main.v3 .z-dl p{margin:0 0 8px;font:500 12px/1.32 Montserrat;color:var(--tx)}
-main.v3 .z-dl p b{color:var(--ac);font-weight:800}
-main.v3 .z-dl p{padding-left:9px;border-left:2px solid var(--ac)}
-main.v3 .z-timerless{height:4px}
-main.v3 .z-s2{padding:26px 16px 30px;background:var(--bg2,var(--bg));text-align:center}
-main.v3 .z-s2 h2{margin:0 0 14px;font:400 32px/1 'Bebas Neue';color:var(--tx2,var(--tx));letter-spacing:.02em}
-main.v3 .z-s2 h2 em{font-style:normal;color:var(--ac)}
-main.v3 .z-of{display:flex;gap:11px;align-items:center;text-align:left;margin:0 0 9px;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));color:var(--oftx,var(--tx));border:1px solid var(--ofbd,transparent)}
-main.v3 .z-of .z-n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ac);color:#fff;font:400 20px 'Bebas Neue'}
-main.v3 .z-of b{display:block;font:800 14px Montserrat}
-main.v3 .z-of span{font:500 12px/1.3 Montserrat;opacity:.8}
-main.v3 .z-on.z-big{background:rgba(255,255,255,.55);color:#111;border-color:#fff}
-main.v3 .z-on.z-big b{color:#9f1239}
-main.v3{display:block;max-width:480px;margin:0 auto;background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-main.v3 *{box-sizing:border-box}
-main.v3 .z-cta{animation:tpzv3 1.6s ease-in-out infinite}
-@keyframes tpzv3{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){main.v3 .z-cta{animation:none}}
-main.v3 .z-gift{display:block;padding:10px 10px 10px}
-main.v3 .z-gift h3{margin:0 0 8px;display:flex;gap:6px;align-items:center;justify-content:center;font:800 min(3vw,13px)/1.2 Montserrat;white-space:nowrap}
-main.v3 .z-gift h3 i{font-style:normal;font-size:20px}
-main.v3 .z-g4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-main.v3 .z-g4 div{display:flex;gap:7px;align-items:flex-start;text-align:left;padding:8px;border-radius:11px;background:var(--g4bg,rgba(127,127,127,.12))}
-main.v3 .z-g4 i{font-style:normal;font-size:16px;line-height:1.1}
-main.v3 .z-g4 span{font:700 min(2.9vw,11.5px)/1.3 Montserrat}
-main.v3 .z-s2 .z-of span{display:block;margin-top:2px}
-main.v3 .z-s2 .z-note{margin:14px 0 0;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));border:1px solid var(--ofbd,transparent);font:600 13px/1.4 Montserrat;color:var(--oftx,var(--tx))}
-main.v3 h1.z-fit{white-space:nowrap}
-main.v3 h1.z-fit em{display:inline;font-size:inherit}
-main.v3 h1.z-fit .z-ln{display:block}
-main.v3 .z-info{position:relative;z-index:2;margin:8px 10px 2px;text-align:center;font:600 12.5px/1.35 Montserrat;color:var(--tx);opacity:.92}
-main.v3 .z-info b{font-weight:800}
-main.v3 .z-bonus{position:relative;z-index:2;margin:12px 4px 6px;padding:11px 12px 9px;border-radius:14px;background:var(--ofbg,rgba(127,127,127,.12));border:1.5px dashed var(--ac);text-align:left;color:var(--tx)}
-main.v3 .z-bonus h4{margin:0 0 7px;font:800 13.5px/1.2 Montserrat;color:var(--ac);text-align:center;text-transform:uppercase;letter-spacing:.02em}
-main.v3 .z-bonus p{margin:5px 0;display:flex;gap:8px;align-items:baseline;font:600 12.5px/1.35 Montserrat}
-main.v3 .z-bonus p b{color:var(--ac);white-space:nowrap;font-weight:800}
-main.v4{--page:#e5e7eb;--bg:#fff;--tx:#111;--ac:#dc2626;--mut:#6b7280;--pillbg:#f3f4f6;--pilltx:#111;--btn:linear-gradient(#ef4444,#b91c1c);--btx:#fff;--bsh:0 10px 0 #7f1d1d22,0 10px 24px rgba(220,38,38,.35);--gbg:#fff7ed;--gbd:#fed7aa;--ofbg:#f8fafc;--ofbd:#e5e7eb}html[data-v="4"],html[data-v="4"] body{background:#fff!important;margin:0}main.v4 .z-pg{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
-main.v4 .z-hero{position:relative;padding:14px 16px 20px;text-align:center}
-main.v4 .z-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:var(--pillbg);color:var(--pilltx);border:1px solid var(--pillbd,transparent)}
-main.v4 .z-pill i{width:7px;height:7px;border-radius:50%;background:#22c55e}
-main.v4 .z-sname{font:400 30px/1 Script,cursive;color:var(--ac);margin:8px 0 -2px}
-main.v4 h1{margin:10px 0 0;line-height:1.02;color:var(--tx)}
-main.v4 h1.z-bb{font:400 39px/1.02 'Bebas Neue',sans-serif;letter-spacing:.01em;text-transform:uppercase}
-main.v4 h1.z-mt{font:800 25px/1.16 Montserrat,sans-serif;text-transform:uppercase}
-main.v4 h1 em{font-style:normal;color:var(--ac)}
-main.v4 h1 mark{background:var(--ac);color:#fff;padding:0 5px;border-radius:3px}
-main.v4 .z-sub{margin:8px auto 0;font:500 13px/1.35 Montserrat;color:var(--mut);max-width:330px}
-main.v4 .z-sub.z-box{background:var(--ac);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700}
-main.v4 .z-ph{position:relative;margin:10px auto 0;width:74%;max-width:300px}
-main.v4 .z-ph img{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-main.v4 .z-ph.z-cut img{max-height:330px;object-fit:cover;object-position:top}
-main.v4 .z-deco{position:absolute;z-index:0;left:50%;transform:translateX(-50%)}
-main.v4 .z-d-glow{width:120%;height:85%;top:10%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
-main.v4 .z-d-circle{width:92%;aspect-ratio:1;top:14%;border-radius:50%;background:var(--circ)}
-main.v4 .z-d-dash{width:96%;aspect-ratio:1;top:12%;border-radius:50%;background:var(--circ);outline:2px dashed var(--ac);outline-offset:6px}
-main.v4 .z-d-arch{width:86%;height:78%;top:16%;border-radius:200px 200px 0 0;background:var(--circ)}
-main.v4 .z-cta{position:relative;z-index:3;display:block;width:100%;margin:14px 0 0;border:0;cursor:pointer;padding:16px 10px 15px;border-radius:var(--br,14px);font:400 26px/1 'Bebas Neue';letter-spacing:.05em;color:var(--btx);background:var(--btn);box-shadow:var(--bsh,0 8px 22px rgba(0,0,0,.3));text-transform:uppercase}
-main.v4 .z-cta.z-mt{font:800 16px/1 Montserrat;letter-spacing:.02em;padding:19px 10px}
-main.v4 .z-hint{margin-top:7px;font:500 11.5px Montserrat;color:var(--mut)}
-main.v4 .z-hint.z-sc{font:400 22px Script;color:var(--tx)}
-main.v4 .z-gift{display:flex;gap:10px;align-items:center;text-align:left;margin-top:11px;padding:9px 12px;border-radius:14px;background:var(--gbg,#fff);color:var(--gtx,#0b1230);border:1px solid var(--gbd,transparent)}
-main.v4 .z-gift .z-gi{font-size:30px;line-height:1}
-main.v4 .z-gift small{display:block;font:600 11px Montserrat;opacity:.75}
-main.v4 .z-gift b{font:800 13.5px/1.25 Montserrat}
-main.v4 .z-on{position:relative;z-index:2;margin:-26px auto 0;width:84%;padding:8px 12px;border-radius:12px 12px 0 0;font:600 12px/1.3 Montserrat;background:var(--onbg,#fff);color:var(--ontx,#111)}
-main.v4 .z-on b{display:block;font:800 14px Montserrat}
-main.v4 .z-on.z-glass{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;margin-bottom:-6px}
-main.v4 .z-on.z-nm{width:auto;display:inline-block;padding:8px 22px;border-radius:12px;margin-bottom:-8px;font:400 22px Script}
-main.v4 .z-on.z-gf{width:auto;text-align:left;border-radius:16px;padding:12px 14px;margin:-20px 6px 0;font:600 12.5px/1.35 Montserrat}
-main.v4 .z-on.z-gf b{font:800 15px Montserrat}
-main.v4 .z-on.z-big{width:92%;margin-top:-80px;border-radius:16px;padding:11px 14px;text-align:left}
-main.v4 .z-on.z-big b{font:800 17px Montserrat}
-main.v4 .z-on.z-big li{margin:3px 0 0 16px}
-main.v4 .z-wrapbtn{background:#fff;border-radius:16px;padding:10px;margin-top:-18px;position:relative;z-index:3;color:#111;text-align:left}
-main.v4 .z-wrapbtn .z-cta{margin-top:8px}
-main.v4 .z-wrapbtn p{margin:0;font:700 13px/1.3 Montserrat;display:flex;gap:8px;align-items:center}
-main.v4 .z-wrapbtn s{font:400 24px 'Bebas Neue';color:#9ca3af}
-main.v4 .z-tg{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;padding:5px 10px;border-radius:12px;font:600 10.5px/1.15 Montserrat;white-space:nowrap}
-main.v4 .z-tg b{font:400 19px/1 'Bebas Neue'}
-main.v4 .z-tg.z-L{left:-12%}
-main.v4 .z-tg.z-R{right:-12%}
-main.v4 .z-t-white{background:#fff;color:#0b1230;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-main.v4 .z-t-white b{color:var(--ac)}
-main.v4 .z-t-red{background:var(--ac);color:#fff;border-radius:999px;flex-direction:row;gap:5px;padding:6px 11px;font:700 11px Montserrat}
-main.v4 .z-t-red b{font:800 11px Montserrat}
-main.v4 .z-t-red.z-L{transform:rotate(-8deg)}
-main.v4 .z-t-red.z-R{transform:rotate(7deg)}
-main.v4 .z-t-out{background:#fff;color:#4c1d95;border:1.5px solid #c4b5fd;transform:rotate(-6deg);font:700 11px Montserrat}
-main.v4 .z-t-out.z-R{transform:rotate(6deg)}
-main.v4 .z-t-out b{font:800 12px Montserrat;color:var(--ac)}
-main.v4 .z-t-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff;flex-direction:row;gap:6px;border-radius:999px;font:600 11px Montserrat}
-main.v4 .z-t-glass b{font:800 11px Montserrat;color:inherit}
-main.v4 .z-t-glass:not(.z-lt){background:rgba(15,23,42,.62)}
-main.v4 .z-t-glass.z-lt{background:rgba(255,255,255,.55);color:#1e3a8a;border-color:rgba(255,255,255,.9)}
-main.v4 .z-t-glass:before{content:'✓';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;font-size:9px}
-main.v4 .z-t-dark{background:rgba(10,6,30,.8);border:1px solid var(--ac);color:#fff;border-radius:6px;font:400 15px/1.05 'Bebas Neue';letter-spacing:.03em;text-align:left;align-items:flex-start}
-main.v4 .z-t-dark b{font:inherit;color:var(--ac)}
-main.v4 .z-t-badge{background:#fff;color:#111;border-radius:12px;flex-direction:row;gap:8px;text-align:left;align-items:center;font:600 10px/1.2 Montserrat;padding:6px 10px 6px 6px}
-main.v4 .z-t-badge .z-ic{width:30px;height:30px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#fff;font:400 15px 'Bebas Neue'}
-main.v4 .z-t-badge b{font:800 12px Montserrat;display:block}
-main.v4 .z-t-line{background:none;color:var(--tx);border-left:1.5px solid var(--ac);border-radius:0;align-items:flex-start;padding:1px 0 1px 7px;font:500 11px/1.25 Montserrat}
-main.v4 .z-t-line b{font:800 13px Montserrat;color:var(--ac)}
-main.v4 .z-t-line{background:rgba(0,0,0,.55);padding:3px 8px 3px 7px}
-main.v4 .z-t-line.z-L{left:-8%}
-main.v4 .z-t-line.z-R{right:-12%}
-main.v4 .z-ovname{position:absolute;z-index:3;left:50%;bottom:6%;transform:translateX(-50%);background:#fff;color:#0b1230;border-radius:12px;padding:6px 14px;font:800 14px Montserrat;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-main.v4 .z-ovname small{display:block;font:500 10.5px Montserrat;color:#475569}
-main.v4 .z-ovline{position:absolute;z-index:3;left:0;right:0;bottom:4%;font:500 11px/1.35 Montserrat;color:var(--tx)}
-main.v4 .z-ovline b{color:var(--ac)}
-main.v4 .z-bub{position:absolute;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:2px solid var(--ac)}
-main.v4 .z-frame{border:1px solid var(--ac);border-radius:6px;padding:12px 10px 10px;margin-top:10px}
-main.v4 .z-sp{display:grid;grid-template-columns:50% 50%;align-items:end;margin-top:12px;text-align:left}
-main.v4 .z-sp .z-ph{width:112%;margin:0 0 0 -8%}
-main.v4 .z-sp .z-dl{position:relative;z-index:2}
-main.v4 .z-lab{font:700 11px Montserrat;color:var(--mut);margin:0 0 6px}
-main.v4 .z-dl p{margin:0 0 8px;font:500 12px/1.32 Montserrat;color:var(--tx)}
-main.v4 .z-dl p b{color:var(--ac);font-weight:800}
-main.v4 .z-dl p{padding-left:9px;border-left:2px solid var(--ac)}
-main.v4 .z-timerless{height:4px}
-main.v4 .z-s2{padding:26px 16px 30px;background:var(--bg2,var(--bg));text-align:center}
-main.v4 .z-s2 h2{margin:0 0 14px;font:400 32px/1 'Bebas Neue';color:var(--tx2,var(--tx));letter-spacing:.02em}
-main.v4 .z-s2 h2 em{font-style:normal;color:var(--ac)}
-main.v4 .z-of{display:flex;gap:11px;align-items:center;text-align:left;margin:0 0 9px;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));color:var(--oftx,var(--tx));border:1px solid var(--ofbd,transparent)}
-main.v4 .z-of .z-n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ac);color:#fff;font:400 20px 'Bebas Neue'}
-main.v4 .z-of b{display:block;font:800 14px Montserrat}
-main.v4 .z-of span{font:500 12px/1.3 Montserrat;opacity:.8}
-main.v4 .z-hero{background:#fff radial-gradient(#f1f5f9 1px,transparent 1px) 0 0/14px 14px}
-main.v4{display:block;max-width:480px;margin:0 auto;background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-main.v4 *{box-sizing:border-box}
-main.v4 .z-cta{animation:tpzv4 1.6s ease-in-out infinite}
-@keyframes tpzv4{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){main.v4 .z-cta{animation:none}}
-main.v4 .z-gift{display:block;padding:10px 10px 10px}
-main.v4 .z-gift h3{margin:0 0 8px;display:flex;gap:6px;align-items:center;justify-content:center;font:800 min(3vw,13px)/1.2 Montserrat;white-space:nowrap}
-main.v4 .z-gift h3 i{font-style:normal;font-size:20px}
-main.v4 .z-g4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-main.v4 .z-g4 div{display:flex;gap:7px;align-items:flex-start;text-align:left;padding:8px;border-radius:11px;background:var(--g4bg,rgba(127,127,127,.12))}
-main.v4 .z-g4 i{font-style:normal;font-size:16px;line-height:1.1}
-main.v4 .z-g4 span{font:700 min(2.9vw,11.5px)/1.3 Montserrat}
-main.v4 .z-s2 .z-of span{display:block;margin-top:2px}
-main.v4 .z-s2 .z-note{margin:14px 0 0;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));border:1px solid var(--ofbd,transparent);font:600 13px/1.4 Montserrat;color:var(--oftx,var(--tx))}
-main.v4 h1.z-fit{white-space:nowrap}
-main.v4 h1.z-fit em{display:inline;font-size:inherit}
-main.v4 h1.z-fit .z-ln{display:block}
-main.v4 .z-info{position:relative;z-index:2;margin:8px 10px 2px;text-align:center;font:600 12.5px/1.35 Montserrat;color:var(--tx);opacity:.92}
-main.v4 .z-info b{font-weight:800}
-main.v4 .z-bonus{position:relative;z-index:2;margin:12px 4px 6px;padding:11px 12px 9px;border-radius:14px;background:var(--ofbg,rgba(127,127,127,.12));border:1.5px dashed var(--ac);text-align:left;color:var(--tx)}
-main.v4 .z-bonus h4{margin:0 0 7px;font:800 13.5px/1.2 Montserrat;color:var(--ac);text-align:center;text-transform:uppercase;letter-spacing:.02em}
-main.v4 .z-bonus p{margin:5px 0;display:flex;gap:8px;align-items:baseline;font:600 12.5px/1.35 Montserrat}
-main.v4 .z-bonus p b{color:var(--ac);white-space:nowrap;font-weight:800}
-main.v5{--page:#e5e7eb;--bg:#050505;--tx:#fff;--ac:#fbbf24;--mut:#a1a1aa;--btn:linear-gradient(#fde68a,#f59e0b);--btx:#1c1917;--br:10px;--gbg:#171717;--gtx:#fff;--gbd:#404040;--ofbg:#171717;--ofbd:#262626}html[data-v="5"],html[data-v="5"] body{background:#050505!important;margin:0}main.v5 .z-pg{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
-main.v5 .z-hero{position:relative;padding:14px 16px 20px;text-align:center}
-main.v5 .z-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;background:var(--pillbg);color:var(--pilltx);border:1px solid var(--pillbd,transparent)}
-main.v5 .z-pill i{width:7px;height:7px;border-radius:50%;background:#22c55e}
-main.v5 .z-sname{font:400 30px/1 Script,cursive;color:var(--ac);margin:8px 0 -2px}
-main.v5 h1{margin:10px 0 0;line-height:1.02;color:var(--tx)}
-main.v5 h1.z-bb{font:400 39px/1.02 'Bebas Neue',sans-serif;letter-spacing:.01em;text-transform:uppercase}
-main.v5 h1.z-mt{font:800 25px/1.16 Montserrat,sans-serif;text-transform:uppercase}
-main.v5 h1 em{font-style:normal;color:var(--ac)}
-main.v5 h1 mark{background:var(--ac);color:#fff;padding:0 5px;border-radius:3px}
-main.v5 .z-sub{margin:8px auto 0;font:500 13px/1.35 Montserrat;color:var(--mut);max-width:330px}
-main.v5 .z-sub.z-box{background:var(--ac);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700}
-main.v5 .z-ph{position:relative;margin:10px auto 0;width:74%;max-width:300px}
-main.v5 .z-ph img{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-main.v5 .z-ph.z-cut img{max-height:330px;object-fit:cover;object-position:top}
-main.v5 .z-deco{position:absolute;z-index:0;left:50%;transform:translateX(-50%)}
-main.v5 .z-d-glow{width:120%;height:85%;top:10%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
-main.v5 .z-d-circle{width:92%;aspect-ratio:1;top:14%;border-radius:50%;background:var(--circ)}
-main.v5 .z-d-dash{width:96%;aspect-ratio:1;top:12%;border-radius:50%;background:var(--circ);outline:2px dashed var(--ac);outline-offset:6px}
-main.v5 .z-d-arch{width:86%;height:78%;top:16%;border-radius:200px 200px 0 0;background:var(--circ)}
-main.v5 .z-cta{position:relative;z-index:3;display:block;width:100%;margin:14px 0 0;border:0;cursor:pointer;padding:16px 10px 15px;border-radius:var(--br,14px);font:400 26px/1 'Bebas Neue';letter-spacing:.05em;color:var(--btx);background:var(--btn);box-shadow:var(--bsh,0 8px 22px rgba(0,0,0,.3));text-transform:uppercase}
-main.v5 .z-cta.z-mt{font:800 16px/1 Montserrat;letter-spacing:.02em;padding:19px 10px}
-main.v5 .z-hint{margin-top:7px;font:500 11.5px Montserrat;color:var(--mut)}
-main.v5 .z-hint.z-sc{font:400 22px Script;color:var(--tx)}
-main.v5 .z-gift{display:flex;gap:10px;align-items:center;text-align:left;margin-top:11px;padding:9px 12px;border-radius:14px;background:var(--gbg,#fff);color:var(--gtx,#0b1230);border:1px solid var(--gbd,transparent)}
-main.v5 .z-gift .z-gi{font-size:30px;line-height:1}
-main.v5 .z-gift small{display:block;font:600 11px Montserrat;opacity:.75}
-main.v5 .z-gift b{font:800 13.5px/1.25 Montserrat}
-main.v5 .z-on{position:relative;z-index:2;margin:-26px auto 0;width:84%;padding:8px 12px;border-radius:12px 12px 0 0;font:600 12px/1.3 Montserrat;background:var(--onbg,#fff);color:var(--ontx,#111)}
-main.v5 .z-on b{display:block;font:800 14px Montserrat}
-main.v5 .z-on.z-glass{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;margin-bottom:-6px}
-main.v5 .z-on.z-nm{width:auto;display:inline-block;padding:8px 22px;border-radius:12px;margin-bottom:-8px;font:400 22px Script}
-main.v5 .z-on.z-gf{width:auto;text-align:left;border-radius:16px;padding:12px 14px;margin:-20px 6px 0;font:600 12.5px/1.35 Montserrat}
-main.v5 .z-on.z-gf b{font:800 15px Montserrat}
-main.v5 .z-on.z-big{width:92%;margin-top:-80px;border-radius:16px;padding:11px 14px;text-align:left}
-main.v5 .z-on.z-big b{font:800 17px Montserrat}
-main.v5 .z-on.z-big li{margin:3px 0 0 16px}
-main.v5 .z-wrapbtn{background:#fff;border-radius:16px;padding:10px;margin-top:-18px;position:relative;z-index:3;color:#111;text-align:left}
-main.v5 .z-wrapbtn .z-cta{margin-top:8px}
-main.v5 .z-wrapbtn p{margin:0;font:700 13px/1.3 Montserrat;display:flex;gap:8px;align-items:center}
-main.v5 .z-wrapbtn s{font:400 24px 'Bebas Neue';color:#9ca3af}
-main.v5 .z-tg{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;padding:5px 10px;border-radius:12px;font:600 10.5px/1.15 Montserrat;white-space:nowrap}
-main.v5 .z-tg b{font:400 19px/1 'Bebas Neue'}
-main.v5 .z-tg.z-L{left:-12%}
-main.v5 .z-tg.z-R{right:-12%}
-main.v5 .z-t-white{background:#fff;color:#0b1230;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-main.v5 .z-t-white b{color:var(--ac)}
-main.v5 .z-t-red{background:var(--ac);color:#fff;border-radius:999px;flex-direction:row;gap:5px;padding:6px 11px;font:700 11px Montserrat}
-main.v5 .z-t-red b{font:800 11px Montserrat}
-main.v5 .z-t-red.z-L{transform:rotate(-8deg)}
-main.v5 .z-t-red.z-R{transform:rotate(7deg)}
-main.v5 .z-t-out{background:#fff;color:#4c1d95;border:1.5px solid #c4b5fd;transform:rotate(-6deg);font:700 11px Montserrat}
-main.v5 .z-t-out.z-R{transform:rotate(6deg)}
-main.v5 .z-t-out b{font:800 12px Montserrat;color:var(--ac)}
-main.v5 .z-t-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff;flex-direction:row;gap:6px;border-radius:999px;font:600 11px Montserrat}
-main.v5 .z-t-glass b{font:800 11px Montserrat;color:inherit}
-main.v5 .z-t-glass:not(.z-lt){background:rgba(15,23,42,.62)}
-main.v5 .z-t-glass.z-lt{background:rgba(255,255,255,.55);color:#1e3a8a;border-color:rgba(255,255,255,.9)}
-main.v5 .z-t-glass:before{content:'✓';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;font-size:9px}
-main.v5 .z-t-dark{background:rgba(10,6,30,.8);border:1px solid var(--ac);color:#fff;border-radius:6px;font:400 15px/1.05 'Bebas Neue';letter-spacing:.03em;text-align:left;align-items:flex-start}
-main.v5 .z-t-dark b{font:inherit;color:var(--ac)}
-main.v5 .z-t-badge{background:#fff;color:#111;border-radius:12px;flex-direction:row;gap:8px;text-align:left;align-items:center;font:600 10px/1.2 Montserrat;padding:6px 10px 6px 6px}
-main.v5 .z-t-badge .z-ic{width:30px;height:30px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#fff;font:400 15px 'Bebas Neue'}
-main.v5 .z-t-badge b{font:800 12px Montserrat;display:block}
-main.v5 .z-t-line{background:none;color:var(--tx);border-left:1.5px solid var(--ac);border-radius:0;align-items:flex-start;padding:1px 0 1px 7px;font:500 11px/1.25 Montserrat}
-main.v5 .z-t-line b{font:800 13px Montserrat;color:var(--ac)}
-main.v5 .z-t-line{background:rgba(0,0,0,.55);padding:3px 8px 3px 7px}
-main.v5 .z-t-line.z-L{left:-8%}
-main.v5 .z-t-line.z-R{right:-12%}
-main.v5 .z-ovname{position:absolute;z-index:3;left:50%;bottom:6%;transform:translateX(-50%);background:#fff;color:#0b1230;border-radius:12px;padding:6px 14px;font:800 14px Montserrat;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-main.v5 .z-ovname small{display:block;font:500 10.5px Montserrat;color:#475569}
-main.v5 .z-ovline{position:absolute;z-index:3;left:0;right:0;bottom:4%;font:500 11px/1.35 Montserrat;color:var(--tx)}
-main.v5 .z-ovline b{color:var(--ac)}
-main.v5 .z-bub{position:absolute;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:2px solid var(--ac)}
-main.v5 .z-frame{border:1px solid var(--ac);border-radius:6px;padding:12px 10px 10px;margin-top:10px}
-main.v5 .z-sp{display:grid;grid-template-columns:50% 50%;align-items:end;margin-top:12px;text-align:left}
-main.v5 .z-sp .z-ph{width:112%;margin:0 0 0 -8%}
-main.v5 .z-sp .z-dl{position:relative;z-index:2}
-main.v5 .z-lab{font:700 11px Montserrat;color:var(--mut);margin:0 0 6px}
-main.v5 .z-dl p{margin:0 0 8px;font:500 12px/1.32 Montserrat;color:var(--tx)}
-main.v5 .z-dl p b{color:var(--ac);font-weight:800}
-main.v5 .z-dl p{padding-left:9px;border-left:2px solid var(--ac)}
-main.v5 .z-timerless{height:4px}
-main.v5 .z-s2{padding:26px 16px 30px;background:var(--bg2,var(--bg));text-align:center}
-main.v5 .z-s2 h2{margin:0 0 14px;font:400 32px/1 'Bebas Neue';color:var(--tx2,var(--tx));letter-spacing:.02em}
-main.v5 .z-s2 h2 em{font-style:normal;color:var(--ac)}
-main.v5 .z-of{display:flex;gap:11px;align-items:center;text-align:left;margin:0 0 9px;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));color:var(--oftx,var(--tx));border:1px solid var(--ofbd,transparent)}
-main.v5 .z-of .z-n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ac);color:#fff;font:400 20px 'Bebas Neue'}
-main.v5 .z-of b{display:block;font:800 14px Montserrat}
-main.v5 .z-of span{font:500 12px/1.3 Montserrat;opacity:.8}
-main.v5 .z-sname{color:#e5e5e5;font-size:26px}
-main.v5 .z-cta{border:2px dashed #78350f88}
-main.v5{display:block;max-width:480px;margin:0 auto;background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-main.v5 *{box-sizing:border-box}
-main.v5 .z-cta{animation:tpzv5 1.6s ease-in-out infinite}
-@keyframes tpzv5{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){main.v5 .z-cta{animation:none}}
-main.v5 .z-gift{display:block;padding:10px 10px 10px}
-main.v5 .z-gift h3{margin:0 0 8px;display:flex;gap:6px;align-items:center;justify-content:center;font:800 min(3vw,13px)/1.2 Montserrat;white-space:nowrap}
-main.v5 .z-gift h3 i{font-style:normal;font-size:20px}
-main.v5 .z-g4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-main.v5 .z-g4 div{display:flex;gap:7px;align-items:flex-start;text-align:left;padding:8px;border-radius:11px;background:var(--g4bg,rgba(127,127,127,.12))}
-main.v5 .z-g4 i{font-style:normal;font-size:16px;line-height:1.1}
-main.v5 .z-g4 span{font:700 min(2.9vw,11.5px)/1.3 Montserrat}
-main.v5 .z-s2 .z-of span{display:block;margin-top:2px}
-main.v5 .z-s2 .z-note{margin:14px 0 0;padding:11px 12px;border-radius:14px;background:var(--ofbg,rgba(255,255,255,.06));border:1px solid var(--ofbd,transparent);font:600 13px/1.4 Montserrat;color:var(--oftx,var(--tx))}
-main.v5 h1.z-fit{white-space:nowrap}
-main.v5 h1.z-fit em{display:inline;font-size:inherit}
-main.v5 h1.z-fit .z-ln{display:block}
-main.v5 .z-info{position:relative;z-index:2;margin:8px 10px 2px;text-align:center;font:600 12.5px/1.35 Montserrat;color:var(--tx);opacity:.92}
-main.v5 .z-info b{font-weight:800}
-main.v5 .z-bonus{position:relative;z-index:2;margin:12px 4px 6px;padding:11px 12px 9px;border-radius:14px;background:var(--ofbg,rgba(127,127,127,.12));border:1.5px dashed var(--ac);text-align:left;color:var(--tx)}
-main.v5 .z-bonus h4{margin:0 0 7px;font:800 13.5px/1.2 Montserrat;color:var(--ac);text-align:center;text-transform:uppercase;letter-spacing:.02em}
-main.v5 .z-bonus p{margin:5px 0;display:flex;gap:8px;align-items:baseline;font:600 12.5px/1.35 Montserrat}
-main.v5 .z-bonus p b{color:var(--ac);white-space:nowrap;font-weight:800}
-</style></head>
+
+main.bx{display:block;background:radial-gradient(130% 60% at 50% 0%,var(--bg1) 0%,var(--bg2) 70%);color:#fff;padding:16px 16px 24px;text-align:center;font-family:Montserrat,system-ui,sans-serif;overflow:hidden;max-width:480px;margin:0 auto;min-height:100vh;-webkit-font-smoothing:antialiased}
+main.bx *{box-sizing:border-box}
+.b-top{display:inline-flex;align-items:center;gap:9px;padding:8px 18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font:800 13.5px Montserrat;letter-spacing:.05em;text-transform:uppercase}
+.b-dot{width:10px;height:10px;border-radius:50%;background:#22c55e}
+main.bx h1{margin:12px 0 0;font:400 min(36px,9vw)/1.05 'Bebas Neue',Impact,sans-serif;text-transform:uppercase;color:#fff}
+main.bx h1 span,main.bx h1 em{display:block;white-space:nowrap;width:max-content;margin:0 auto;font-style:normal}
+main.bx h1 em{color:var(--ac)}
+.b-sub{margin:8px 0 0;font:800 11px Montserrat;text-transform:uppercase;letter-spacing:.08em;color:var(--ac2,var(--ac))}
+.b-cta{display:block;width:100%;border:0;border-radius:14px;padding:16px 10px 14px;font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;color:var(--ctx);background:var(--cbg);box-shadow:0 10px 28px var(--csh),inset 0 -3px 0 rgba(0,0,0,.18);animation:bpz 1.6s ease-in-out infinite;cursor:pointer}
+@keyframes bpz{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.b-cta{animation:none}}
+.b-hint{margin-top:7px;font:500 11.5px Montserrat;color:#94a3b8}
+.b-gf{margin-top:12px;background:#fff;color:#0f172a;border-radius:14px;padding:10px 12px;text-align:left}
+.b-gfh{font:800 12.5px/1.3 Montserrat}
+.b-gfg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.b-gfg span{font:600 10.5px/1.25 Montserrat;background:#f1f5f9;border-radius:9px;padding:6px 7px}
+.b-note{margin:6px 0 0;font:600 12px/1.35 Montserrat;color:#e2e8f0;opacity:.9}.b-note b{color:var(--ac);font-weight:800}
+.b-sum{margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.b-sum small{display:block;font:700 9.5px Montserrat;text-transform:uppercase;letter-spacing:.08em;color:#cbd5e1}
+.b-sum b{display:block;font:400 30px/1 'Bebas Neue';color:var(--ac);margin-top:2px}.b-sum span{display:block;font:500 10.5px/1.2 Montserrat;color:#e2e8f0}
+/* B4/B5: strelkalar + yon kartochkalar */
+.b-st{position:relative;margin:6px -16px 0;display:flex;justify-content:center;padding-top:50px}
+.b-ph{position:relative;width:74%}
+.b-ph:before{content:"";position:absolute;inset:16% -10% 0;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 66%)}
+.b-ph img{position:relative;width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.b-ar{position:absolute;top:0;width:34%;height:70px;z-index:2;overflow:visible}.b-ar.b-l{left:4%}.b-ar.b-r{right:4%;transform:scaleX(-1)}
+.b-ar path{fill:none;stroke:var(--ac2,var(--ac));stroke-width:2.5;stroke-dasharray:6 5;stroke-linecap:round}.b-ar .b-hd{stroke-dasharray:none}
+.b-rc{position:absolute;top:84px;z-index:3;min-width:25%;background:rgba(255,255,255,.97);color:#111;border-radius:14px;padding:6px 7px;box-shadow:0 10px 26px rgba(0,0,0,.45);border-top:4px solid var(--ac)}
+.b-rc.b-l{left:2.5%;transform:rotate(-4deg)}.b-rc.b-r{right:2.5%;transform:rotate(4deg)}
+.b-rc.b-l3{left:2.5%;top:196px;transform:rotate(3deg)}
+.b-rc b{display:block;white-space:nowrap;font:400 min(19px,4.8vw)/1 'Bebas Neue';color:var(--acd)}.b-rc b small{font-size:.6em}
+.b-rc span{display:block;margin-top:2px;white-space:nowrap;font:700 min(8.5px,2.3vw)/1.2 Montserrat;color:#334155}
+.b-mrg{position:relative;z-index:4;margin-top:-58px}
+.b-ex{position:relative;z-index:1;width:80%;margin:0 auto;padding:8px 10px 12px;background:#fff;color:#0f172a;border-radius:14px 14px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.3)}
+.b-ex b{display:block;font:800 14px Montserrat}.b-ex span{display:block;white-space:nowrap;margin-top:2px;font:600 10.5px/1.3 Montserrat;color:#475569}
+.b-mrg .b-cta{position:relative;z-index:2;margin-top:-4px}
+/* B3: chapda mukofotlar ro'yxati */
+.b-t2{display:grid;grid-template-columns:48% 52%;align-items:end;margin:14px -16px 14px 0}
+.b-t2l{text-align:left;padding-bottom:18px;position:relative;z-index:3}
+.b-t2h{margin:0 0 6px;font:700 10px Montserrat;color:var(--ac2,var(--ac));text-transform:uppercase;letter-spacing:.12em}
+.b-rw{padding:8px 0 8px 10px;border-left:3px solid var(--ac)}.b-rw+.b-rw{margin-top:7px}
+.b-rw b{display:block;font:400 25px/1 'Bebas Neue';color:#fff}.b-rw span{font:500 11px/1.2 Montserrat;color:#cbd5e1}
+.b-rw.b-big b{color:var(--ac);font-size:29px}
+.b-t2 .b-ph{width:auto}.b-t2 .b-ph:before{inset:16% 0 8% 4%;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%)}
+.b-t2 .b-ph img{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.b-nm{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:#fff;color:#0a1238;border-radius:12px;padding:5px 10px;font:800 12px Montserrat;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}.b-nm small{display:block;font:500 9.5px Montserrat;color:#475569}
+main.v1{--bg1:#123a8a;--bg2:#050b26;--ac:#fbbf24;--acd:#1d4ed8;--glow:rgba(56,189,248,.6);--cbg:linear-gradient(180deg,#38bdf8,#0284c7);--ctx:#fff;--csh:rgba(56,189,248,.5)}html[data-v="1"],html[data-v="1"] body{background:#050b26!important;margin:0}main.v2{--bg1:#3a2a06;--bg2:#0b0904;--ac:#fbbf24;--acd:#b45309;--glow:rgba(251,191,36,.45);--cbg:linear-gradient(180deg,#fcd34d,#f59e0b);--ctx:#1c1203;--csh:rgba(245,158,11,.45)}html[data-v="2"],html[data-v="2"] body{background:#0b0904!important;margin:0}main.v3{--bg1:#3b1a7a;--bg2:#0c0620;--ac:#fde047;--ac2:#c4b5fd;--acd:#6d28d9;--glow:rgba(167,139,250,.5);--cbg:linear-gradient(180deg,#a78bfa,#7c3aed);--ctx:#fff;--csh:rgba(124,58,237,.5)}html[data-v="3"],html[data-v="3"] body{background:#0c0620!important;margin:0}main.v4{--bg1:#6b0f1a;--bg2:#12040a;--ac:#fbbf24;--acd:#b91c1c;--glow:rgba(248,113,113,.45);--cbg:linear-gradient(180deg,#f87171,#dc2626);--ctx:#fff;--csh:rgba(220,38,38,.5)}html[data-v="4"],html[data-v="4"] body{background:#12040a!important;margin:0}main.v5{--bg1:#064e3b;--bg2:#03140f;--ac:#fde047;--acd:#047857;--glow:rgba(52,211,153,.45);--cbg:linear-gradient(180deg,#34d399,#059669);--ctx:#fff;--csh:rgba(5,150,105,.5)}html[data-v="5"],html[data-v="5"] body{background:#03140f!important;margin:0}</style></head>
 <body data-source="kurs-pulingiz-qaytadi">
-<template id="ab-v1"><main class="t v1" data-shablon="7"><section class="z-hero"><div class="z-pill"><i></i>UZTURK · 3 oylik onlayn kurs</div><h1 class="z-mt z-fit"><span class="z-ln" style="font-size:min(5.33vw,25.0px)">Turk tilini yaxshi o‘qing —</span><span class="z-ln" style="font-size:min(5.26vw,24.6px)"><em>biz 1&nbsp;800&nbsp;000 so‘m to‘laymiz</em></span></h1><p class="z-sub z-box">3 ta mukofot — hammasi bitta kursda</p><div class="z-sp"><div class="z-dl"><p class="z-lab">Qanday yig‘iladi:</p><p><b>200 000 so‘m</b><br>a’lo o‘qisangiz</p><p><b>600 000 so‘m</b><br>kursni muvaffaqiyatli tugatsangiz</p><p><b>1 000 000 so‘m</b><br>C1 darajani olsangiz</p></div><div class="z-ph"><div class="z-deco z-d-arch"></div><img src="/kurs/img/studio-oq-kuylak-524.webp" srcset="/kurs/img/studio-oq-kuylak-262.webp 262w, /kurs/img/studio-oq-kuylak-393.webp 393w, /kurs/img/studio-oq-kuylak-459.webp 459w, /kurs/img/studio-oq-kuylak-524.webp 524w" sizes="(min-width:480px) 240px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"></div></div><p class="z-info"><b>Iroda Nasriddinova</b> — 6 yillik tajribali C1 filolog, 5000+ o‘quvchi ustozi</p><button type="button" class="z-cta z-mt" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="z-gift"><h3><i>🎁</i>Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</h3><div class="z-g4"><div><i>📘</i><span>40 darslik aniq o‘quv rejamiz</span></div><div><i>🎬</i><span>2 ta dars: Merhaba va Alifbo</span></div><div><i>🧠</i><span>Lug‘at yodlashning 13 ta sirli texnikasi</span></div><div><i>📝</i><span>Darajani aniqlash testi</span></div></div></div></section><section class="z-s2"><h2>Nima uchun <em>aynan biz?</em></h2><div class="z-of"><div class="z-n">1</div><div><b>Haftada 7 kun 3 ta ustoz bilan dars o‘tamiz</b><span>3 kun IrodaHoca video dars, 3 kun kurator bilan jonli dars va yakshanba suhbat darsi.</span></div></div><div class="z-of"><div class="z-n">2</div><div><b>Yaxshi o‘qisangiz, biz sizga 1 800 000 so‘mgacha to‘laymiz</b><span>Yaxshi o‘qisangiz 200 000 so‘m, kursni muvaffaqiyatli tugatsangiz imtihon uchun 600 000 so‘m, C1 olsangiz 1 000 000 so‘m mukofot.</span></div></div><div class="z-of"><div class="z-n">3</div><div><b>Nazoratchi + Yordamchi AI ni biriktiramiz</b><span>Davomatingizni nazorat qiladi, uy vazifangizni tekshiradi va savollaringizga 24/7 javob beradi.</span></div></div><div class="z-of"><div class="z-n">4</div><div><b>Kuchli tizim va o‘quv reja asosida o‘qitamiz</b><span>40 darslik o‘quv reja A1 dan B2 gacha olib boradi. ERP tizimi va adminlar har kuni kuzatib boradi.</span></div></div><div class="z-of"><div class="z-n">5</div><div><b>Tajribali va qattiqqo‘l ustozlar dars o‘tishadi</b><span>C1 darajali, 6 yillik tajribaga ega jamoa. Uy vazifangiz 100% tekshiriladi.</span></div></div><p class="z-note">Raqamingizni qoldiring — menejerimiz qo‘ng‘iroq qilib, kurs va mukofot shartlarini tushuntiradi.</p><button type="button" class="z-cta z-mt" data-open-modal>Ro‘yxatdan o‘tish ›››</button></section></main></template>
-<template id="ab-v2"><main class="t v2" data-shablon="16"><section class="z-hero"><div class="z-pill"><i></i>UZTURK · 3 oylik onlayn kurs</div><h1 class="z-bb z-fit"><span class="z-ln" style="font-size:min(10.92vw,51.1px)">Turk tilini o‘rganing va</span><span class="z-ln" style="font-size:min(8.46vw,39.6px)"><em>1&nbsp;800&nbsp;000 so‘mgacha pul oling</em></span></h1><div class="z-ph z-cut"><div class="z-deco z-d-glow"></div><img src="/kurs/img/studio-oq-kuylak-524.webp" srcset="/kurs/img/studio-oq-kuylak-262.webp 262w, /kurs/img/studio-oq-kuylak-393.webp 393w, /kurs/img/studio-oq-kuylak-459.webp 459w, /kurs/img/studio-oq-kuylak-524.webp 524w" sizes="(min-width:480px) 280px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"><div class="z-tg z-t-glass z-L" style="top:38%"><b>6 yillik</b> tajriba</div><div class="z-tg z-t-glass z-R" style="top:56%"><b>5000+</b> o‘quvchi</div></div><p class="z-info"><b>Iroda Nasriddinova</b> — C1 filolog, UZTURK asoschisi</p><div class="z-bonus"><h4>Qanday yig‘iladi:</h4><p><b>200 000 so‘m</b><span>— a’lo o‘qisangiz</span></p><p><b>600 000 so‘m</b><span>— kursni muvaffaqiyatli tugatsangiz</span></p><p><b>1 000 000 so‘m</b><span>— C1 darajani olsangiz</span></p></div><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="z-gift"><h3><i>🎁</i>Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</h3><div class="z-g4"><div><i>📘</i><span>40 darslik aniq o‘quv rejamiz</span></div><div><i>🎬</i><span>2 ta dars: Merhaba va Alifbo</span></div><div><i>🧠</i><span>Lug‘at yodlashning 13 ta sirli texnikasi</span></div><div><i>📝</i><span>Darajani aniqlash testi</span></div></div></div></section><section class="z-s2"><h2>Nima uchun <em>aynan biz?</em></h2><div class="z-of"><div class="z-n">1</div><div><b>Haftada 7 kun 3 ta ustoz bilan dars o‘tamiz</b><span>3 kun IrodaHoca video dars, 3 kun kurator bilan jonli dars va yakshanba suhbat darsi.</span></div></div><div class="z-of"><div class="z-n">2</div><div><b>Yaxshi o‘qisangiz, biz sizga 1 800 000 so‘mgacha to‘laymiz</b><span>Yaxshi o‘qisangiz 200 000 so‘m, kursni muvaffaqiyatli tugatsangiz imtihon uchun 600 000 so‘m, C1 olsangiz 1 000 000 so‘m mukofot.</span></div></div><div class="z-of"><div class="z-n">3</div><div><b>Nazoratchi + Yordamchi AI ni biriktiramiz</b><span>Davomatingizni nazorat qiladi, uy vazifangizni tekshiradi va savollaringizga 24/7 javob beradi.</span></div></div><div class="z-of"><div class="z-n">4</div><div><b>Kuchli tizim va o‘quv reja asosida o‘qitamiz</b><span>40 darslik o‘quv reja A1 dan B2 gacha olib boradi. ERP tizimi va adminlar har kuni kuzatib boradi.</span></div></div><div class="z-of"><div class="z-n">5</div><div><b>Tajribali va qattiqqo‘l ustozlar dars o‘tishadi</b><span>C1 darajali, 6 yillik tajribaga ega jamoa. Uy vazifangiz 100% tekshiriladi.</span></div></div><p class="z-note">Raqamingizni qoldiring — menejerimiz qo‘ng‘iroq qilib, kurs va mukofot shartlarini tushuntiradi.</p><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button></section></main></template>
-<template id="ab-v3"><main class="t v3" data-shablon="13"><section class="z-hero"><div class="z-pill"><i></i>UZTURK · 3 oylik onlayn kurs</div><h1 class="z-bb z-fit"><span class="z-ln" style="font-size:min(11.97vw,56.0px)">Turk tilini o‘rganib —</span><span class="z-ln" style="font-size:min(9.41vw,44.0px)"><em>1&nbsp;800&nbsp;000 so‘m ishlab oling</em></span></h1><div class="z-ph"><img src="/kurs/img/telefon-ushlab-578.webp" srcset="/kurs/img/telefon-ushlab-289.webp 289w, /kurs/img/telefon-ushlab-434.webp 434w, /kurs/img/telefon-ushlab-506.webp 506w, /kurs/img/telefon-ushlab-578.webp 578w" sizes="(min-width:480px) 280px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"></div><div class="z-on z-big z-glass"><b>Iroda Nasriddinova</b><ul style="margin:4px 0 0;padding:0"><li>6 yillik tajribaga ega C1 filolog</li><li>5000+ o‘quvchiga dars bergan</li></ul></div><div class="z-bonus"><h4>Qanday yig‘iladi:</h4><p><b>200 000 so‘m</b><span>— a’lo o‘qisangiz</span></p><p><b>600 000 so‘m</b><span>— kursni muvaffaqiyatli tugatsangiz</span></p><p><b>1 000 000 so‘m</b><span>— C1 darajani olsangiz</span></p></div><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="z-gift"><h3><i>🎁</i>Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</h3><div class="z-g4"><div><i>📘</i><span>40 darslik aniq o‘quv rejamiz</span></div><div><i>🎬</i><span>2 ta dars: Merhaba va Alifbo</span></div><div><i>🧠</i><span>Lug‘at yodlashning 13 ta sirli texnikasi</span></div><div><i>📝</i><span>Darajani aniqlash testi</span></div></div></div></section><section class="z-s2"><h2>Nima uchun <em>aynan biz?</em></h2><div class="z-of"><div class="z-n">1</div><div><b>Haftada 7 kun 3 ta ustoz bilan dars o‘tamiz</b><span>3 kun IrodaHoca video dars, 3 kun kurator bilan jonli dars va yakshanba suhbat darsi.</span></div></div><div class="z-of"><div class="z-n">2</div><div><b>Yaxshi o‘qisangiz, biz sizga 1 800 000 so‘mgacha to‘laymiz</b><span>Yaxshi o‘qisangiz 200 000 so‘m, kursni muvaffaqiyatli tugatsangiz imtihon uchun 600 000 so‘m, C1 olsangiz 1 000 000 so‘m mukofot.</span></div></div><div class="z-of"><div class="z-n">3</div><div><b>Nazoratchi + Yordamchi AI ni biriktiramiz</b><span>Davomatingizni nazorat qiladi, uy vazifangizni tekshiradi va savollaringizga 24/7 javob beradi.</span></div></div><div class="z-of"><div class="z-n">4</div><div><b>Kuchli tizim va o‘quv reja asosida o‘qitamiz</b><span>40 darslik o‘quv reja A1 dan B2 gacha olib boradi. ERP tizimi va adminlar har kuni kuzatib boradi.</span></div></div><div class="z-of"><div class="z-n">5</div><div><b>Tajribali va qattiqqo‘l ustozlar dars o‘tishadi</b><span>C1 darajali, 6 yillik tajribaga ega jamoa. Uy vazifangiz 100% tekshiriladi.</span></div></div><p class="z-note">Raqamingizni qoldiring — menejerimiz qo‘ng‘iroq qilib, kurs va mukofot shartlarini tushuntiradi.</p><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button></section></main></template>
-<template id="ab-v4"><main class="t v4" data-shablon="1"><section class="z-hero"><div class="z-pill"><i></i>UZTURK · 3 oylik onlayn kurs</div><h1 class="z-bb z-fit"><span class="z-ln" style="font-size:min(10.36vw,48.5px)">Turk tilini o‘rgansangiz,</span><span class="z-ln" style="font-size:min(9.69vw,45.4px)"><em>biz 1&nbsp;800&nbsp;000 so‘m beramiz</em></span></h1><div class="z-ph"><img src="/kurs/img/studio-566.webp" srcset="/kurs/img/studio-283.webp 283w, /kurs/img/studio-425.webp 425w, /kurs/img/studio-495.webp 495w, /kurs/img/studio-566.webp 566w" sizes="(min-width:480px) 280px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"></div><p class="z-info"><b>Iroda Nasriddinova</b> — 6 yillik tajribali C1 filolog, 5000+ o‘quvchi ustozi</p><div class="z-bonus"><h4>Qanday yig‘iladi:</h4><p><b>200 000 so‘m</b><span>— a’lo o‘qisangiz</span></p><p><b>600 000 so‘m</b><span>— kursni muvaffaqiyatli tugatsangiz</span></p><p><b>1 000 000 so‘m</b><span>— C1 darajani olsangiz</span></p></div><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="z-gift"><h3><i>🎁</i>Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</h3><div class="z-g4"><div><i>📘</i><span>40 darslik aniq o‘quv rejamiz</span></div><div><i>🎬</i><span>2 ta dars: Merhaba va Alifbo</span></div><div><i>🧠</i><span>Lug‘at yodlashning 13 ta sirli texnikasi</span></div><div><i>📝</i><span>Darajani aniqlash testi</span></div></div></div></section><section class="z-s2"><h2>Nima uchun <em>aynan biz?</em></h2><div class="z-of"><div class="z-n">1</div><div><b>Haftada 7 kun 3 ta ustoz bilan dars o‘tamiz</b><span>3 kun IrodaHoca video dars, 3 kun kurator bilan jonli dars va yakshanba suhbat darsi.</span></div></div><div class="z-of"><div class="z-n">2</div><div><b>Yaxshi o‘qisangiz, biz sizga 1 800 000 so‘mgacha to‘laymiz</b><span>Yaxshi o‘qisangiz 200 000 so‘m, kursni muvaffaqiyatli tugatsangiz imtihon uchun 600 000 so‘m, C1 olsangiz 1 000 000 so‘m mukofot.</span></div></div><div class="z-of"><div class="z-n">3</div><div><b>Nazoratchi + Yordamchi AI ni biriktiramiz</b><span>Davomatingizni nazorat qiladi, uy vazifangizni tekshiradi va savollaringizga 24/7 javob beradi.</span></div></div><div class="z-of"><div class="z-n">4</div><div><b>Kuchli tizim va o‘quv reja asosida o‘qitamiz</b><span>40 darslik o‘quv reja A1 dan B2 gacha olib boradi. ERP tizimi va adminlar har kuni kuzatib boradi.</span></div></div><div class="z-of"><div class="z-n">5</div><div><b>Tajribali va qattiqqo‘l ustozlar dars o‘tishadi</b><span>C1 darajali, 6 yillik tajribaga ega jamoa. Uy vazifangiz 100% tekshiriladi.</span></div></div><p class="z-note">Raqamingizni qoldiring — menejerimiz qo‘ng‘iroq qilib, kurs va mukofot shartlarini tushuntiradi.</p><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button></section></main></template>
-<template id="ab-v5"><main class="t v5" data-shablon="20"><section class="z-hero"><div class="z-sname">Iroda Nasriddinova</div><h1 class="z-bb z-fit"><span class="z-ln" style="font-size:min(11.05vw,51.7px)">Turk tilini a’lo biling —</span><span class="z-ln" style="font-size:min(11.92vw,55.8px)"><em>1&nbsp;800&nbsp;000 so‘m sizniki</em></span></h1><div class="z-ph"><img src="/kurs/img/telefon-ushlab-578.webp" srcset="/kurs/img/telefon-ushlab-289.webp 289w, /kurs/img/telefon-ushlab-434.webp 434w, /kurs/img/telefon-ushlab-506.webp 506w, /kurs/img/telefon-ushlab-578.webp 578w" sizes="(min-width:480px) 280px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"><div class="z-tg z-t-line z-L" style="top:38%"><b>6 yillik</b>tajriba</div><div class="z-tg z-t-line z-R" style="top:56%"><b>5000+</b>o‘quvchi</div></div><p class="z-info">C1 filolog, UZTURK asoschisi</p><div class="z-bonus"><h4>Qanday yig‘iladi:</h4><p><b>200 000 so‘m</b><span>— a’lo o‘qisangiz</span></p><p><b>600 000 so‘m</b><span>— kursni muvaffaqiyatli tugatsangiz</span></p><p><b>1 000 000 so‘m</b><span>— C1 darajani olsangiz</span></p></div><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="z-gift"><h3><i>🎁</i>Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</h3><div class="z-g4"><div><i>📘</i><span>40 darslik aniq o‘quv rejamiz</span></div><div><i>🎬</i><span>2 ta dars: Merhaba va Alifbo</span></div><div><i>🧠</i><span>Lug‘at yodlashning 13 ta sirli texnikasi</span></div><div><i>📝</i><span>Darajani aniqlash testi</span></div></div></div></section><section class="z-s2"><h2>Nima uchun <em>aynan biz?</em></h2><div class="z-of"><div class="z-n">1</div><div><b>Haftada 7 kun 3 ta ustoz bilan dars o‘tamiz</b><span>3 kun IrodaHoca video dars, 3 kun kurator bilan jonli dars va yakshanba suhbat darsi.</span></div></div><div class="z-of"><div class="z-n">2</div><div><b>Yaxshi o‘qisangiz, biz sizga 1 800 000 so‘mgacha to‘laymiz</b><span>Yaxshi o‘qisangiz 200 000 so‘m, kursni muvaffaqiyatli tugatsangiz imtihon uchun 600 000 so‘m, C1 olsangiz 1 000 000 so‘m mukofot.</span></div></div><div class="z-of"><div class="z-n">3</div><div><b>Nazoratchi + Yordamchi AI ni biriktiramiz</b><span>Davomatingizni nazorat qiladi, uy vazifangizni tekshiradi va savollaringizga 24/7 javob beradi.</span></div></div><div class="z-of"><div class="z-n">4</div><div><b>Kuchli tizim va o‘quv reja asosida o‘qitamiz</b><span>40 darslik o‘quv reja A1 dan B2 gacha olib boradi. ERP tizimi va adminlar har kuni kuzatib boradi.</span></div></div><div class="z-of"><div class="z-n">5</div><div><b>Tajribali va qattiqqo‘l ustozlar dars o‘tishadi</b><span>C1 darajali, 6 yillik tajribaga ega jamoa. Uy vazifangiz 100% tekshiriladi.</span></div></div><p class="z-note">Raqamingizni qoldiring — menejerimiz qo‘ng‘iroq qilib, kurs va mukofot shartlarini tushuntiradi.</p><button type="button" class="z-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button></section></main></template>
-<div id="ab-root"></div><script>(function(){var W=[1, 1, 1, 1, 1],WIN=0,K='ab:pulingiz-qaytadi',n=W.length,v=0,i;try{var q=+new URLSearchParams(location.search).get('v');if(q>=1&&q<=n)v=q}catch(e){}if(!v&&WIN)v=WIN;if(!v){try{var s=+localStorage.getItem(K);if(s>=1&&s<=n&&W[s-1]>0)v=s}catch(e){}}if(!v){var t=0;for(i=0;i<n;i++)t+=W[i];var r=Math.random()*t;for(i=0;i<n;i++){r-=W[i];if(r<0){v=i+1;break}}if(!v)v=1;try{localStorage.setItem(K,v)}catch(e){}}document.documentElement.setAttribute('data-v',v);window.__ABV__='v'+v;document.getElementById('ab-root').replaceWith(document.getElementById('ab-v'+v).content.cloneNode(true))})();</script>
+<template id="ab-v1"><main class="bx v1" data-b="list-kok"><div class="b-top"><span class="b-dot"></span>UZTURK · 3 oylik onlayn kurs</div><h1><span>Turk tilini yaxshi o‘qing, biz</span><em>sizga 1&nbsp;800&nbsp;000 so‘m to‘laymiz</em></h1><div class="b-t2"><div class="b-t2l"><p class="b-t2h">3 ta mukofot</p><div class="b-rw"><b>200 000 so‘m</b><span>a’lo o‘qisangiz</span></div><div class="b-rw"><b>600 000 so‘m</b><span>kursni muvaffaqiyatli tugatsangiz</span></div><div class="b-rw b-big"><b>1 000 000 so‘m</b><span>C1 darajani olsangiz</span></div></div><div class="b-ph"><img src="/kurs/img/studio-oq-kuylak-524.webp" srcset="/kurs/img/studio-oq-kuylak-262.webp 262w, /kurs/img/studio-oq-kuylak-393.webp 393w, /kurs/img/studio-oq-kuylak-459.webp 459w, /kurs/img/studio-oq-kuylak-524.webp 524w" sizes="(min-width:480px) 340px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"><div class="b-nm">Iroda Nasriddinova<small>C1 filolog · 6 yillik tajriba</small></div></div></div><button type="button" class="b-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="b-hint">↑ Bosing — menejer siz bilan bog‘lanadi</div><div class="b-gf"><div class="b-gfh">🎁 Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</div><div class="b-gfg"><span>📘 40 darslik o‘quv reja</span><span>🎬 2 ta dars: Merhaba va Alifbo</span><span>🧠 Lug‘at yodlashning 13 ta texnikasi</span><span>📝 Darajani aniqlash testi</span></div></div></main></template>
+<template id="ab-v2"><main class="bx v2" data-b="flank-oltin"><div class="b-top"><span class="b-dot"></span>UZTURK · 3 oylik onlayn kurs</div><h1><span>Turk tilini biz bilan o‘rganing va</span><em>1&nbsp;800&nbsp;000 so‘mgacha mukofot oling</em></h1><div class="b-sub">3 ta mukofot — hammasi bitta kursda</div><div class="b-st"><svg class="b-ar b-l" viewBox="0 0 100 50"><path d="M96 4 C60 4 30 10 22 44"/><path class="b-hd" d="M14 36 L22 46 L30 37"/></svg><svg class="b-ar b-r" viewBox="0 0 100 50"><path d="M96 4 C60 4 30 10 22 44"/><path class="b-hd" d="M14 36 L22 46 L30 37"/></svg><div class="b-rc b-l"><b>+200 000 <small>so‘m</small></b><span>kurs davomida<br>a’lo o‘qisangiz</span></div><div class="b-rc b-r"><b>+600 000 <small>so‘m</small></b><span>kursni muvaffaqiyatli<br>tugatsangiz</span></div><div class="b-rc b-l3"><b>+1 000 000 <small>so‘m</small></b><span>C1 darajani<br>olsangiz</span></div><div class="b-ph"><img src="/kurs/img/telefon-ushlab-578.webp" srcset="/kurs/img/telefon-ushlab-289.webp 289w, /kurs/img/telefon-ushlab-434.webp 434w, /kurs/img/telefon-ushlab-506.webp 506w, /kurs/img/telefon-ushlab-578.webp 578w" sizes="(min-width:480px) 340px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"></div></div><div class="b-mrg"><div class="b-ex"><b>Iroda Nasriddinova</b><span>C1 filolog · UZTURK asoschisi</span></div><button type="button" class="b-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button></div><div class="b-hint">↑ Bosing — menejer siz bilan bog‘lanadi</div><div class="b-gf"><div class="b-gfh">🎁 Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</div><div class="b-gfg"><span>📘 40 darslik o‘quv reja</span><span>🎬 2 ta dars: Merhaba va Alifbo</span><span>🧠 Lug‘at yodlashning 13 ta texnikasi</span><span>📝 Darajani aniqlash testi</span></div></div></main></template>
+<template id="ab-v3"><main class="bx v3" data-b="list-binafsha"><div class="b-top"><span class="b-dot"></span>UZTURK · 3 oylik onlayn kurs</div><h1><span>Turk tilini yaxshi o‘qisangiz,</span><em>biz sizga 1&nbsp;800&nbsp;000 so‘m beramiz</em></h1><div class="b-t2"><div class="b-t2l"><p class="b-t2h">3 ta mukofot</p><div class="b-rw"><b>200 000 so‘m</b><span>a’lo o‘qisangiz</span></div><div class="b-rw"><b>600 000 so‘m</b><span>kursni muvaffaqiyatli tugatsangiz</span></div><div class="b-rw b-big"><b>1 000 000 so‘m</b><span>C1 darajani olsangiz</span></div></div><div class="b-ph"><img src="/kurs/img/studio-566.webp" srcset="/kurs/img/studio-283.webp 283w, /kurs/img/studio-425.webp 425w, /kurs/img/studio-495.webp 495w, /kurs/img/studio-566.webp 566w" sizes="(min-width:480px) 340px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"><div class="b-nm">Iroda Nasriddinova<small>6 yillik tajriba · 5000+ o‘quvchi</small></div></div></div><button type="button" class="b-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="b-hint">↑ Bosing — menejer siz bilan bog‘lanadi</div><div class="b-gf"><div class="b-gfh">🎁 Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</div><div class="b-gfg"><span>📘 40 darslik o‘quv reja</span><span>🎬 2 ta dars: Merhaba va Alifbo</span><span>🧠 Lug‘at yodlashning 13 ta texnikasi</span><span>📝 Darajani aniqlash testi</span></div></div></main></template>
+<template id="ab-v4"><main class="bx v4" data-b="flank-qizil"><div class="b-top"><span class="b-dot"></span>UZTURK · 3 oylik onlayn kurs</div><h1><span>Turk tilini o‘rganing, biz sizga</span><em>150&nbsp;dollargacha pul to‘laymiz</em></h1><div class="b-sub">3 ta mukofot — hammasi bitta kursda</div><div class="b-st"><svg class="b-ar b-l" viewBox="0 0 100 50"><path d="M96 4 C60 4 30 10 22 44"/><path class="b-hd" d="M14 36 L22 46 L30 37"/></svg><svg class="b-ar b-r" viewBox="0 0 100 50"><path d="M96 4 C60 4 30 10 22 44"/><path class="b-hd" d="M14 36 L22 46 L30 37"/></svg><div class="b-rc b-l"><b>+200 000 <small>so‘m</small></b><span>kurs davomida<br>a’lo o‘qisangiz</span></div><div class="b-rc b-r"><b>+600 000 <small>so‘m</small></b><span>kursni muvaffaqiyatli<br>tugatsangiz</span></div><div class="b-rc b-l3"><b>+1 000 000 <small>so‘m</small></b><span>C1 darajani<br>olsangiz</span></div><div class="b-ph"><img src="/kurs/img/studio-oq-kuylak-524.webp" srcset="/kurs/img/studio-oq-kuylak-262.webp 262w, /kurs/img/studio-oq-kuylak-393.webp 393w, /kurs/img/studio-oq-kuylak-459.webp 459w, /kurs/img/studio-oq-kuylak-524.webp 524w" sizes="(min-width:480px) 340px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"></div></div><div class="b-mrg"><div class="b-ex"><b>Iroda Nasriddinova</b><span>C1 filolog · 6 yillik tajriba</span></div><button type="button" class="b-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button></div><div class="b-hint">↑ Bosing — menejer siz bilan bog‘lanadi</div><div class="b-gf"><div class="b-gfh">🎁 Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</div><div class="b-gfg"><span>📘 40 darslik o‘quv reja</span><span>🎬 2 ta dars: Merhaba va Alifbo</span><span>🧠 Lug‘at yodlashning 13 ta texnikasi</span><span>📝 Darajani aniqlash testi</span></div></div></main></template>
+<template id="ab-v5"><main class="bx v5" data-b="list-yashil"><div class="b-top"><span class="b-dot"></span>UZTURK · 3 oylik onlayn kurs</div><h1><span>Turk tili kursida a’lo o‘qing va</span><em>1&nbsp;800&nbsp;000 so‘mgacha pul oling</em></h1><div class="b-t2"><div class="b-t2l"><p class="b-t2h">3 ta mukofot</p><div class="b-rw"><b>200 000 so‘m</b><span>a’lo o‘qisangiz</span></div><div class="b-rw"><b>600 000 so‘m</b><span>kursni muvaffaqiyatli tugatsangiz</span></div><div class="b-rw b-big"><b>1 000 000 so‘m</b><span>C1 darajani olsangiz</span></div></div><div class="b-ph"><img src="/kurs/img/telefon-ushlab-578.webp" srcset="/kurs/img/telefon-ushlab-289.webp 289w, /kurs/img/telefon-ushlab-434.webp 434w, /kurs/img/telefon-ushlab-506.webp 506w, /kurs/img/telefon-ushlab-578.webp 578w" sizes="(min-width:480px) 340px, 74vw" alt="Iroda Nasriddinova" fetchpriority="high" decoding="async"><div class="b-nm">Iroda Nasriddinova<small>C1 filolog · UZTURK asoschisi</small></div></div></div><button type="button" class="b-cta" data-open-modal>Ro‘yxatdan o‘tish ›››</button><div class="b-hint">↑ Bosing — menejer siz bilan bog‘lanadi</div><div class="b-gf"><div class="b-gfh">🎁 Ro‘yxatdan o‘tganlarga Telegram botda sovg‘alar</div><div class="b-gfg"><span>📘 40 darslik o‘quv reja</span><span>🎬 2 ta dars: Merhaba va Alifbo</span><span>🧠 Lug‘at yodlashning 13 ta texnikasi</span><span>📝 Darajani aniqlash testi</span></div></div></main></template>
+<div id="ab-root"></div><script>(function(){var W=[1, 1, 1, 1, 1],WIN=0,K='ab:pulingiz-qaytadi',n=W.length,v=0,i;try{var q=+new URLSearchParams(location.search).get('v');if(q>=1&&q<=n)v=q}catch(e){}if(!v&&WIN)v=WIN;if(!v){try{var s=+localStorage.getItem(K);if(s>=1&&s<=n&&W[s-1]>0)v=s}catch(e){}}if(!v){var t=0;for(i=0;i<n;i++)t+=W[i];var r=Math.random()*t;for(i=0;i<n;i++){r-=W[i];if(r<0){v=i+1;break}}if(!v)v=1;try{localStorage.setItem(K,v)}catch(e){}}document.documentElement.setAttribute('data-v',v);window.__ABV__='v'+v;document.getElementById('ab-root').replaceWith(document.getElementById('ab-v'+v).content.cloneNode(true))})();</script><script>(function(){function f(){var h=document.querySelector('main.bx h1');if(!h)return;var L=[].slice.call(h.children),W=h.clientWidth;L.forEach(function(e){e.style.fontSize='100px';var w=e.scrollWidth;e.style.fontSize=Math.min(54,Math.floor(100*W/w*10)/10)+'px'})}f();if(document.fonts)document.fonts.ready.then(f)})();</script>
 <div
       id="reg-modal"
       class="modal"
