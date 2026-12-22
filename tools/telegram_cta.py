@@ -10,6 +10,10 @@ Slug berilmasa: raqam so'raydigan hamma sahifa (kurs/* va landingpage/*). SKIP d
 raqam so'ramaydi, o'zi Telegram bot yoki kanalga olib boradi, shuning uchun tegilmaydi.
 Forma kodi o'chirilmaydi: blok faqat belgilar orasiga qo'yiladi, `off` faylni aynan
 avvalgi holiga qaytaradi. Matn yoki havolani o'zgartirish: shu faylda, keyin yana `on`.
+
+`off` qilganda yana ikki joyni qaytarish kerak:
+  - /opt/ads-billing-bot/auto_rules.py: PROTECTED_CAMPAIGNS = set()
+  - bitrix repo, src/lib/ads/funnel-drill.ts: TG_CTA_TO = oxirgi kun ("Sayt -> Telegram" varonkasi)
 """
 import re
 import sys
@@ -35,7 +39,31 @@ html body .a-cta.tg-cta .tg-ic{width:34px;height:34px}
 .tg-hint{position:relative;z-index:3;margin:9px 0 0;text-align:center;font:600 12.5px/1.35 Montserrat,Outfit,system-ui,sans-serif;color:#475569}
 </style><script>/* Vaqtincha: tugma -> menejer Telegrami. Boshqarish: tools/telegram_cta.py */
 (function(){
-var LINK='__LINK__';
+var LINK='__LINK__',SLUG=LINK.split('/').pop();
+/* Hisob: mview (ochildi) -> mclick (tugma) -> mopen (Telegram ilovasi ochildi). Har biri sahifaga 1 marta */
+var q=new URLSearchParams(location.search),AD=q.get('ad_id')||q.get('utm_content')||'',sid='',done={};
+try{sid=crypto.randomUUID()}catch(e){}
+if(!sid)sid='m-'+Date.now()+'-'+Math.random().toString(16).slice(2);
+function step(s){
+  if(done[s])return;done[s]=1;
+  var b=JSON.stringify({step:s,sid:sid,source:'tg-cta',path:location.pathname,ad_id:AD});
+  try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/funnel',new Blob([b],{type:'application/json'})))return}catch(e){}
+  try{fetch('/api/funnel',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){})}catch(e){}
+}
+step('mview');
+/* Telefonda ilova to'g'ridan ochiladi; ochilmasa t.me sahifasiga o'tadi (u holda mopen sanalmaydi) */
+var busy=false;
+function openTg(){
+  var ua=navigator.userAgent||'',an=/android/i.test(ua),ios=/iphone|ipad|ipod/i.test(ua),left=false,timer;
+  if(!an&&!ios){location.href=LINK;return}
+  if(busy)return;busy=true;
+  function gone(){left=true}
+  function hid(){if(document.hidden&&!left){step('mopen');stop()}}
+  function stop(){busy=false;clearTimeout(timer);removeEventListener('pagehide',gone);document.removeEventListener('visibilitychange',hid)}
+  addEventListener('pagehide',gone);document.addEventListener('visibilitychange',hid);
+  timer=setTimeout(function(){stop();if(!document.hidden)location.href=LINK},an?1600:2500);
+  location.href=an?'intent://message?slug='+SLUG+'#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url='+encodeURIComponent(LINK)+';end':'tg://message?slug='+SLUG;
+}
 var IC='<svg class="tg-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#229ED9" d="M5.4 11.7 17 7.2c.55-.2 1.02.13.84.95l-1.98 9.32c-.14.66-.54.82-1.09.51l-3.02-2.22-1.45 1.4c-.16.16-.3.3-.61.3l.22-3.08 5.6-5.06c.24-.22-.06-.34-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.17-.93z"/></svg>';
 var HINT='\\u2191 Bosing \\u2014 Telegram orqali ma\\u2018lumotlarni yuboramiz';
 var GIFT='Telegramda sizga beriladigan sovg\\u2018alar';
@@ -70,8 +98,8 @@ if(f&&!hasHint)f.insertAdjacentHTML('afterend','<div class="tg-hint">'+HINT+'</d
 /* click hisobi (funnel, EnrollClick) tugmaning o'zida ishlaydi, keyin bu yerda Telegram ochiladi */
 document.addEventListener('click',function(e){
   if(!e.target.closest||!e.target.closest(SEL))return;
-  if(LP){e.preventDefault();e.stopImmediatePropagation()}
-  location.href=LINK;
+  e.preventDefault();if(LP)e.stopImmediatePropagation();
+  step('mclick');openTg();
 },LP);
 })();</script>""".replace("__LINK__", LINK) + END
 
