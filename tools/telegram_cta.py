@@ -12,7 +12,7 @@ Forma kodi o'chirilmaydi: blok faqat belgilar orasiga qo'yiladi, `off` faylni ay
 avvalgi holiga qaytaradi. Matn yoki havolani o'zgartirish: shu faylda, keyin yana `on`.
 
 `off` qilganda yana ikki joyni qaytarish kerak:
-  - /opt/ads-billing-bot/auto_rules.py: PROTECTED_CAMPAIGNS = set()
+  - /opt/ads-billing-bot/tg_cta.py: TG_MODE = False (avto-qoida bosilishni lead deb sanaydi)
   - bitrix repo, src/lib/ads/funnel-drill.ts: TG_CTA_TO = oxirgi kun ("Sayt -> Telegram" varonkasi)
 """
 import re
