@@ -20,9 +20,10 @@ import sys
 from pathlib import Path
 
 USER = "uzturkmenejer"
-# Tayyor xabar. Oxiridagi raqam har odamga boshqa: @uzturkadminm_bot shu raqamdan kim qaysi reklamadan
-# yozganini topadi (/opt/uzturk-oy-admini/menejer.py "№ 6 raqam" ni qidiradi) — olib tashlamang.
-TEXT = "Assalomu alaykum! Turk tili kursi haqida ma\u2018lumot olmoqchiman. (So\u2018rov \u2116{code})"
+# Tayyor xabar. {code} har odamga boshqa 6 xonali raqam: @uzturkadmin_bot shu raqamdan kim qaysi reklamadan
+# yozganini topadi (/opt/uzturk-bitrix-bot/bot/menejer_profil.py code_of) — olib tashlamang. Raqam ko'rinmaydi:
+# 20 ta ko'rinmas belgi (U+200B = 0, U+200C = 1) bo'lib yoziladi.
+TEXT = "Assalomu alaykum!{code} Turk tili kursi haqida ma\u2018lumot olmoqchiman."
 SKIP = {"kurs/barchasi", "kurs/bepul-darslar", "kurs/daraja-testi", "kurs/bepul-imtihon-kursi"}
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- TG-CTA:START -->", "<!-- TG-CTA:END -->"
@@ -44,7 +45,8 @@ html body .a-cta.tg-cta .tg-ic{width:34px;height:34px}
 (function(){
 var CODE='';
 try{CODE=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)}catch(e){CODE=String(100000+Math.floor(Math.random()*900000))}
-var ARG='uzturkmenejer?text='+encodeURIComponent('__TEXT__'.replace('{code}',CODE)),LINK='https://t.me/'+ARG,APP='resolve?domain='+ARG.replace('?','&');
+var HID=(+CODE).toString(2).padStart(20,'0').replace(/./g,function(b){return b==='1'?'\\u200c':'\\u200b'});
+var ARG='uzturkmenejer?text='+encodeURIComponent('__TEXT__'.replace('{code}',HID)),LINK='https://t.me/'+ARG,APP='resolve?domain='+ARG.replace('?','&');
 function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
 /* Hisob: mview (ochildi) -> mclick (tugma) -> mopen (menejer profili ochildi: how=app ilovada, how=web t.me da). Har biri sahifaga 1 marta */
 var q=new URLSearchParams(location.search),AD=q.get('ad_id')||q.get('utm_content')||'',sid='',done={};

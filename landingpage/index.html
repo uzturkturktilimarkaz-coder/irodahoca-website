@@ -673,7 +673,8 @@ html body .a-cta.tg-cta .tg-ic{width:34px;height:34px}
 (function(){
 var CODE='';
 try{CODE=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)}catch(e){CODE=String(100000+Math.floor(Math.random()*900000))}
-var ARG='uzturkmenejer?text='+encodeURIComponent('Assalomu alaykum! Turk tili kursi haqida ma‘lumot olmoqchiman. (So‘rov №{code})'.replace('{code}',CODE)),LINK='https://t.me/'+ARG,APP='resolve?domain='+ARG.replace('?','&');
+var HID=(+CODE).toString(2).padStart(20,'0').replace(/./g,function(b){return b==='1'?'\u200c':'\u200b'});
+var ARG='uzturkmenejer?text='+encodeURIComponent('Assalomu alaykum!{code} Turk tili kursi haqida ma‘lumot olmoqchiman.'.replace('{code}',HID)),LINK='https://t.me/'+ARG,APP='resolve?domain='+ARG.replace('?','&');
 function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
 /* Hisob: mview (ochildi) -> mclick (tugma) -> mopen (menejer profili ochildi: how=app ilovada, how=web t.me da). Har biri sahifaga 1 marta */
 var q=new URLSearchParams(location.search),AD=q.get('ad_id')||q.get('utm_content')||'',sid='',done={};
