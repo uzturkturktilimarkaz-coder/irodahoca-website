@@ -1,5 +1,6 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Iroda hoca · Turk tili</title>
-<style>html,body{margin:0;background:#fff}</style></head><body>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/bebas-neue-latin-400-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/montserrat-latin-500-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/montserrat-latin-700-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/montserrat-latin-800-normal.woff2">
+<style>html,body{margin:0;background:#f4f4f4}html{visibility:hidden}</style></head><body>
 <script>
 (function(){
 var SLUG='0-dan-foydali-01-sertifikat-imtihoni-qanday-boladi',W=[1, 1, 1],WIN=0,K='ab:vb:'+SLUG,n=W.length,v=0,i,base='/vebinar/'+SLUG+'/';
@@ -20,9 +21,14 @@ function step(st){
 }
 fetch(base+VAR+'/').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
   window.__ABV__=VAR;
+  h=h.replace('<head>','<head><style id="fhide">html{visibility:hidden}</style>');
   document.open();document.write(h);document.close();
+  var shown=false;function show(){if(shown)return;shown=true;var e=document.getElementById('fhide');if(e)e.remove();document.documentElement.style.visibility='visible'}
+  setTimeout(show,1500);
+  try{Promise.all(['40px "Bebas Neue"','500 14px Montserrat','700 14px Montserrat','800 14px Montserrat'].map(function(f){return document.fonts.load(f)})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(show)})},show)}catch(e){show()}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cta'))step('click')},true);
   step('view');
 }).catch(function(){location.replace(base+'v1/')});
+setTimeout(function(){document.documentElement.style.visibility='visible'},4000);
 })();
 </script></body></html>
