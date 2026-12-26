@@ -9,7 +9,8 @@ var preview=!!v;
 if(!v&&WIN)v=WIN;
 if(!v){try{var s=+localStorage.getItem(K);if(s>=1&&s<=n&&W[s-1]>0)v=s}catch(e){}}
 if(!v){var t=0;for(i=0;i<n;i++)t+=W[i];var r=Math.random()*t;for(i=0;i<n;i++){r-=W[i];if(r<0){v=i+1;break}}if(!v)v=1;try{localStorage.setItem(K,v)}catch(e){}}
-var VAR='v'+v,sid='';
+var VAR='v'+v,sid='',IMG=["/shablonlar/img/studio-566.webp", "/shablonlar/img/mantiya-720.webp", "/shablonlar/img/studio-oq-kuylak-524.webp"],HI=IMG[v-1]||'';
+if(HI){try{var pl=document.createElement('link');pl.rel='preload';pl.as='image';pl.href=HI;pl.setAttribute('fetchpriority','high');document.head.appendChild(pl);var pi=new Image();pi.src=HI}catch(e){}}
 try{sid=crypto.randomUUID()}catch(e){}
 if(!sid)sid='m-'+Date.now()+'-'+Math.random().toString(16).slice(2);
 var done={};
@@ -24,11 +25,14 @@ fetch(base+VAR+'/').then(function(r){if(!r.ok)throw 0;return r.text()}).then(fun
   h=h.replace('<head>','<head><style id="fhide">html{visibility:hidden}</style>');
   document.open();document.write(h);document.close();
   var shown=false;function show(){if(shown)return;shown=true;var e=document.getElementById('fhide');if(e)e.remove();document.documentElement.style.visibility='visible'}
-  setTimeout(show,1500);
-  try{Promise.all(['40px "Bebas Neue"','500 14px Montserrat','700 14px Montserrat','800 14px Montserrat'].map(function(f){return document.fonts.load(f)})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(show)})},show)}catch(e){show()}
+  setTimeout(show,3000);
+  function himg(){var im=document.querySelector('.hero img,img');if(!im)return Promise.resolve();try{im.loading='eager';im.setAttribute('fetchpriority','high')}catch(e){}
+    var p=(im.complete&&im.naturalWidth)?Promise.resolve():new Promise(function(r){im.addEventListener('load',r);im.addEventListener('error',r)});
+    return p.then(function(){return im.decode?im.decode().catch(function(){}):0})}
+  try{Promise.all(['40px "Bebas Neue"','500 14px Montserrat','700 14px Montserrat','800 14px Montserrat'].map(function(f){return document.fonts.load(f)}).concat([himg()])).then(function(){requestAnimationFrame(function(){requestAnimationFrame(show)})},show)}catch(e){show()}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cta'))step('click')},true);
   step('view');
 }).catch(function(){location.replace(base+'v1/')});
-setTimeout(function(){document.documentElement.style.visibility='visible'},4000);
+setTimeout(function(){document.documentElement.style.visibility='visible'},5000);
 })();
 </script></body></html>
