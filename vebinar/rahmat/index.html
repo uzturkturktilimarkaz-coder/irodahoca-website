@@ -26,7 +26,7 @@ h1 em{font-style:normal;color:#7c3aed}
 <p class="s">Oxirgi qadam qoldi: <b>Telegram kanalimizga o‘ting</b>. Dars havolasi va eslatmalar faqat o‘sha yerda bo‘ladi.</p>
 <div class="st">3 kunlik bepul onlayn dars<br>5·6·7-yanvar, soat 20:00</div>
 <a class="tg" id="tg" href="https://t.me/irodahoca/2544"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#229ED9" d="M5.4 11.7 17 7.2c.55-.2 1.02.13.84.95l-1.98 9.32c-.14.66-.54.82-1.09.51l-3.02-2.22-1.45 1.4c-.16.16-.3.3-.61.3l.22-3.08 5.6-5.06c.24-.22-.06-.34-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.17-.93z"/></svg>Telegramga o‘tish</a>
-<p class="n" id="nt">Telegram ochilmasa, shu tugmani bosing</p>
+<p class="n" id="nt"><span id="cd">3</span> soniyadan keyin Telegram o‘zi ochiladi</p>
 </div>
 <script>(function(){
 var PID='1746216106640519',CH='irodahoca',POST='2544',WEB='https://t.me/'+CH+'/'+POST,APP='resolve?domain='+CH+'&post='+POST;
@@ -53,6 +53,6 @@ function openTg(auto){
   location.href=an?'intent://'+APP+'#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url='+encodeURIComponent(WEB)+';end':'tg://'+APP;
 }
 document.getElementById('tg').addEventListener('click',function(e){e.preventDefault();openTg(false)});
-setTimeout(function(){openTg(true)},250);
+var left3=3,cdE=document.getElementById('cd'),NT=document.getElementById('nt'),iv=setInterval(function(){left3--;if(left3>0){cdE.textContent=left3}else{clearInterval(iv);NT.textContent='Telegram ochilmasa, shu tugmani bosing';openTg(true)}},1000);
 })();</script>
 </body></html>
