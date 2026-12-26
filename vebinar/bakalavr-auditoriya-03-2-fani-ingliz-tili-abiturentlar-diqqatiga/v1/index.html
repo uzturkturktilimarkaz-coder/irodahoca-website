@@ -255,7 +255,7 @@ d.querySelectorAll('i').forEach(function(e,j){e.className=j==i?'on':''})})})})()
 .vbm .nt{margin:10px 0 0;font-size:12px;color:#888}
 </style>
 <div class="vbm" id="vbm" aria-hidden="true"><form class="cd" id="vbf" novalidate><button type="button" class="x" id="vbx" aria-label="Yopish">&times;</button>
-<h3>Bepul darsga <em>ro‘yxatdan o‘ting</em></h3><p class="s">Telefon raqamingizni yozing va bepul darsga qo‘shiling</p>
+<h3>Bepul darsga <em>ro‘yxatdan o‘ting</em></h3><p class="s">Telefon raqamingizni kiriting</p>
 <div class="pr"><span>+998</span><input id="vbp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="17" required></div>
 <p class="er" id="vbe" hidden></p><button class="sb" id="vbs" type="submit">Ro‘yxatdan o‘tish</button>
 <p class="nt">5·6·7-yanvar, soat 20:00 · onlayn · bepul</p></form></div>
@@ -274,12 +274,10 @@ var pv=uid();fbq('trackSingle',PID,'PageView',{},{eventID:pv});
 post('/api/track',{event_name:'PageView',event_id:pv,source:SRC,source_url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc')});
 var M=document.getElementById('vbm'),F=document.getElementById('vbf'),P=document.getElementById('vbp'),E=document.getElementById('vbe'),B=document.getElementById('vbs');
 function err(t){E.textContent=t;E.hidden=!t}
-function open(){M.classList.add('on');M.setAttribute('aria-hidden','false');err('');setTimeout(function(){P.focus()},60)}
+var pf=0;function open(){if(!pf){pf=1;try{var l=document.createElement('link');l.rel='prefetch';l.href='/vebinar/rahmat/';document.head.appendChild(l)}catch(x){}}M.classList.add('on');M.setAttribute('aria-hidden','false');err('');setTimeout(function(){P.focus()},60)}
 function close(){M.classList.remove('on');M.setAttribute('aria-hidden','true')}
 document.querySelectorAll('.cta').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open()})});
 document.getElementById('vbx').addEventListener('click',close);
-M.addEventListener('click',function(e){if(e.target===M)close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 function dg(){var d=String(P.value||'').replace(/\D/g,'');if(d.length>9&&d.indexOf('998')===0)d=d.slice(3);return d.slice(0,9)}
 function ok(d){return /^(20|33|50|55|61|62|65|66|67|69|70|71|72|73|74|75|76|77|78|79|80|87|88|90|91|92|93|94|95|97|98|99)\d{7}$/.test(d)&&!/^\d\d(\d)\1{6}$/.test(d)&&d.slice(2)!=='1234567'}
 P.addEventListener('input',function(){err('');var a=String(P.value||'').replace(/\D/g,'');if(a.indexOf('998')===0&&a.length>9&&a.length<12){P.value=a;return}var d=dg(),o=d.slice(0,2);if(d.slice(2,5))o+=' '+d.slice(2,5);if(d.slice(5,7))o+=' '+d.slice(5,7);if(d.slice(7,9))o+=' '+d.slice(7,9);if(d.slice(9))o+=' '+d.slice(9);P.value=o;if(d.length===9)step('phone')});

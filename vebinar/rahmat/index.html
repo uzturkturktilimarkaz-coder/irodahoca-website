@@ -6,24 +6,34 @@
 @font-face{font-family:Montserrat;src:url(/shablonlar/fonts/montserrat-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Montserrat;src:url(/shablonlar/fonts/montserrat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Montserrat;src:url(/shablonlar/fonts/montserrat-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:linear-gradient(#f5f3ff,#ede9fe);font-family:Montserrat,sans-serif;color:#111;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:20px}
-.c{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:30px 22px 24px;text-align:center;box-shadow:0 18px 50px rgba(91,33,182,.18)}
-.ok{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center}
-.ok svg{width:42px;height:42px}
-h1{margin:0;font:400 40px/1 'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase}
-h1 em{font-style:normal;color:#7c3aed}
-.s{margin:12px 0 0;font-size:15px;line-height:1.45;color:#444}
-.s b{color:#111}
-.st{margin:18px 0 0;padding:14px;border-radius:14px;background:#f5f3ff;font-size:14px;font-weight:700;color:#5b21b6;line-height:1.5}
-.tg{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;width:100%;border:0;border-radius:14px;padding:16px 10px 14px;background:linear-gradient(#2AABEE,#1e88d0);color:#fff;font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(34,158,217,.35);animation:p 1.4s ease-in-out infinite}
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;background:radial-gradient(120% 80% at 50% 0%,#8b5cf6 0%,#5b21b6 45%,#2e1065 100%);font-family:Montserrat,sans-serif;color:#111;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:20px}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.c{position:relative;z-index:1;width:100%;max-width:440px;background:#fff;border-radius:26px;padding:34px 22px 24px;text-align:center;box-shadow:0 30px 80px rgba(20,0,60,.45);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:translateY(30px) scale(.9)}100%{opacity:1;transform:none}}
+.ok{position:relative;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,#34d399,#16a34a);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(22,163,74,.4);animation:pop .5s .15s cubic-bezier(.2,1.6,.4,1) both}
+.ok:before{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid rgba(34,197,94,.35);animation:ring 1.8s .6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.ok svg{width:44px;height:44px}.ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .45s .5s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+h1{margin:0;font:400 44px/1 'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase;animation:up .5s .3s both}
+h1 small{display:block;font-size:30px;color:#7c3aed;margin-top:4px}
+@keyframes up{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.stp{margin:18px 0 0;padding:16px 14px;border-radius:16px;background:linear-gradient(135deg,#fef3c7,#fde68a);text-align:left;animation:up .5s .45s both}
+.stp b.t{display:block;font:400 22px/1.05 'Bebas Neue',sans-serif;letter-spacing:.03em;color:#92400e;text-transform:uppercase}
+.stp p{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:#3f2a06}
+.st{margin:12px 0 0;padding:12px;border-radius:14px;background:#f5f3ff;font-size:14px;font-weight:700;color:#5b21b6;line-height:1.5;animation:up .5s .55s both}
+.tg{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;width:100%;border:0;border-radius:16px;padding:17px 10px 15px;background:linear-gradient(#2AABEE,#1e88d0);color:#fff;font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;animation:up .5s .65s both,p 1.4s 1.2s ease-in-out infinite}
+.tg:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sh 2.2s 1.2s infinite}
+@keyframes sh{0%{left:-60%}60%,100%{left:130%}}
 .tg svg{width:26px;height:26px;flex:none}
 @keyframes p{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(34,158,217,.35),0 0 0 0 rgba(34,158,217,.45)}50%{transform:scale(1.04);box-shadow:0 10px 24px rgba(34,158,217,.35),0 0 0 12px rgba(34,158,217,0)}}
-.n{margin:12px 0 0;font-size:12.5px;color:#777}
+.n{margin:12px 0 0;font-size:13px;color:#666;font-weight:600}.n span{display:inline-block;min-width:18px;color:#1e88d0;font-size:15px}
 </style></head><body>
 <div class="c">
 <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-<h1>Tabriklaymiz! <em>Siz ro‘yxatdan o‘tdingiz</em></h1>
-<p class="s">Oxirgi qadam qoldi: <b>Telegram kanalimizga o‘ting</b>. Dars havolasi va eslatmalar faqat o‘sha yerda bo‘ladi.</p>
+<h1>Tabriklaymiz! 🎉<small>Siz ro‘yxatdan o‘tdingiz</small></h1>
+<div class="stp"><b class="t">Oxirgi qadam qoldi</b><p><b>Telegram kanalimizga o‘ting va obuna bo‘lib qo‘ying.</b> Dars havolasi va eslatmalar faqat o‘sha yerda bo‘ladi.</p></div>
 <div class="st">3 kunlik bepul onlayn dars<br>5·6·7-yanvar, soat 20:00</div>
 <a class="tg" id="tg" href="https://t.me/irodahoca/2544"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#229ED9" d="M5.4 11.7 17 7.2c.55-.2 1.02.13.84.95l-1.98 9.32c-.14.66-.54.82-1.09.51l-3.02-2.22-1.45 1.4c-.16.16-.3.3-.61.3l.22-3.08 5.6-5.06c.24-.22-.06-.34-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.17-.93z"/></svg>Telegramga o‘tish</a>
 <p class="n" id="nt"><span id="cd">3</span> soniyadan keyin Telegram o‘zi ochiladi</p>
@@ -54,5 +64,15 @@ function openTg(auto){
 }
 document.getElementById('tg').addEventListener('click',function(e){e.preventDefault();openTg(false)});
 var left3=3,cdE=document.getElementById('cd'),NT=document.getElementById('nt'),iv=setInterval(function(){left3--;if(left3>0){cdE.textContent=left3}else{clearInterval(iv);NT.textContent='Telegram ochilmasa, shu tugmani bosing';openTg(true)}},1000);
+})();</script>
+<canvas id="cf"></canvas><script>(function(){
+var c=document.getElementById('cf'),x=c.getContext('2d'),W,H,P=[],C=['#f59e0b','#22c55e','#3b82f6','#ec4899','#a855f7','#facc15','#ffffff'];
+function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+function burst(n,ox){for(var i=0;i<n;i++){var a=-Math.PI/2+(Math.random()-.5)*1.4;var v=(8+Math.random()*10)*devicePixelRatio;P.push({x:ox*W,y:H*.75,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:(5+Math.random()*6)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length],l:0})}}
+burst(70,.2);burst(70,.8);setTimeout(function(){burst(60,.5)},600);
+var t0=Date.now();(function f(){x.clearRect(0,0,W,H);for(var i=P.length;i--;){var p=P[i];p.vy+=.25*devicePixelRatio;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;if(p.y>H+50){P.splice(i,1);continue}x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(P.length||Date.now()-t0<1500)requestAnimationFrame(f)})();
+try{var A=new (window.AudioContext||window.webkitAudioContext)();function tone(f,t,d){var o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,A.currentTime+t);g.gain.linearRampToValueAtTime(.12,A.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+t+d);o.connect(g);g.connect(A.destination);o.start(A.currentTime+t);o.stop(A.currentTime+t+d)}
+function play(){if(play.d)return;play.d=1;[523,659,784,1047].forEach(function(f,i){tone(f,i*.12,.5)})}
+if(A.state==='running')play();else A.resume().then(function(){if(A.state==='running')play()}).catch(function(){})}catch(e){}
 })();</script>
 </body></html>
