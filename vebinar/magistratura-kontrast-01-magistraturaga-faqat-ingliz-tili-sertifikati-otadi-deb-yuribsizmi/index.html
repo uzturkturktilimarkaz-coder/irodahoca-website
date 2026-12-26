@@ -20,7 +20,7 @@ function step(st){
   try{fetch('/api/funnel',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}catch(e){}
 }
 fetch(base+VAR+'/').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
-  window.__ABV__=VAR;
+  window.__ABV__=VAR;window.__ABSID__=sid;window.__ABPREV__=preview;
   h=h.replace('<head>','<head><style id="fhide">html{visibility:hidden}</style>');
   document.open();document.write(h);document.close();
   var shown=false;function show(){if(shown)return;shown=true;var e=document.getElementById('fhide');if(e)e.remove();document.documentElement.style.visibility='visible'}

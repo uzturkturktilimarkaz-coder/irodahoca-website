@@ -236,4 +236,62 @@ var s=120;function tk(){var m=String(Math.floor(s/60)).padStart(2,'0'),x=String(
 document.querySelectorAll('.pbi').forEach(function(e){e.style.width=(s/120*100)+'%'});document.querySelectorAll('.wt').forEach(function(e){e.textContent=m+':'+x});document.querySelectorAll('.wd').forEach(function(e){e.innerHTML='<i>'+m[0]+'</i><i>'+m[1]+'</i>:<i>'+x[0]+'</i><i>'+x[1]+'</i>'});s=s>0?s-1:120}
 tk();setInterval(tk,1000);
 document.querySelectorAll('.car').forEach(function(c){var d=c.nextElementSibling;c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/(c.firstElementChild.offsetWidth+10));
-d.querySelectorAll('i').forEach(function(e,j){e.className=j==i?'on':''})})})})();</script></body></html>
+d.querySelectorAll('i').forEach(function(e,j){e.className=j==i?'on':''})})})})();</script><!--VB-REG--><style>
+.vbm{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .2s}
+.vbm.on{visibility:visible;opacity:1}
+.vbm .cd{position:relative;width:100%;max-width:400px;background:#fff;color:#111;border-radius:18px;padding:26px 20px 20px;text-align:center;font-family:Montserrat,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vbm .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:28px;line-height:1;color:#999;cursor:pointer;padding:4px 8px}
+.vbm h3{margin:0;font:400 30px/1.05 'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.vbm h3 em{font-style:normal;color:var(--ac2,var(--ac,#7c3aed))}
+.vbm p.s{margin:8px 0 16px;font-size:14px;color:#555}
+.vbm .pr{display:flex;align-items:center;border:2px solid #ddd;border-radius:12px;overflow:hidden;background:#fff}
+.vbm .pr:focus-within{border-color:var(--ac,#7c3aed)}
+.vbm .pr span{padding:0 4px 0 14px;font:700 18px Montserrat,sans-serif;color:#111}
+.vbm .pr input{flex:1;min-width:0;border:0;outline:0;padding:14px 12px 14px 4px;font:700 18px Montserrat,sans-serif;color:#111;background:transparent}
+.vbm .er{margin:8px 0 0;color:#dc2626;font-size:13px;font-weight:600}
+.vbm .sb{margin-top:14px;width:100%;border:0;border-radius:12px;padding:15px 10px 13px;background:var(--btn,var(--ac,#7c3aed));color:#fff;font:400 24px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.vbm .sb:disabled{opacity:.6}
+.vbm .nt{margin:10px 0 0;font-size:12px;color:#888}
+</style>
+<div class="vbm" id="vbm" aria-hidden="true"><form class="cd" id="vbf" novalidate><button type="button" class="x" id="vbx" aria-label="Yopish">&times;</button>
+<h3>Bepul darsga <em>ro‘yxatdan o‘ting</em></h3><p class="s">Telefon raqamingizni yozing va bepul darsga qo‘shiling</p>
+<div class="pr"><span>+998</span><input id="vbp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="20"></div>
+<p class="er" id="vbe" hidden></p><button class="sb" id="vbs" type="submit">Ro‘yxatdan o‘tish</button>
+<p class="nt">5·6·7-yanvar, soat 20:00 · onlayn · bepul</p></form></div>
+<script>(function(){
+var PID='1746216106640519',path=location.pathname,m=path.match(/\/vebinar\/([^\/]+)\//),SLUG=m?m[1]:'',VAR=window.__ABV__||((path.match(/\/(v\d)\//)||[])[1])||'',SRC='webinar-'+SLUG;
+var SID=window.__ABSID__||'',PREV=!!window.__ABPREV__;
+if(!SID){try{SID=crypto.randomUUID()}catch(e){SID='m-'+Date.now()+'-'+Math.random().toString(16).slice(2)}}
+function uid(){try{return crypto.randomUUID()}catch(e){return 'e-'+Date.now()+'-'+Math.random().toString(16).slice(2)}}
+function ck(n){var x=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return x?decodeURIComponent(x[1]):''}
+function post(u,o){var b=JSON.stringify(o);try{if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'application/json'})))return}catch(e){}try{fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){})}catch(e){}}
+var done={};function step(s){if(PREV||done[s])return;done[s]=1;post('/api/funnel',{step:s,sid:SID,source:'vebinar',path:'/vebinar/'+SLUG+'/',variant:VAR,ad_id:new URLSearchParams(location.search).get('ad_id')||''})}
+/* Meta Pixel — vebinar dataset (kursnikidan alohida) */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,PID);fbq('init',PID);
+var pv=uid();fbq('trackSingle',PID,'PageView',{},{eventID:pv});
+post('/api/track',{event_name:'PageView',event_id:pv,source:SRC,source_url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc')});
+var M=document.getElementById('vbm'),F=document.getElementById('vbf'),P=document.getElementById('vbp'),E=document.getElementById('vbe'),B=document.getElementById('vbs');
+function err(t){E.textContent=t;E.hidden=!t}
+function open(){M.classList.add('on');M.setAttribute('aria-hidden','false');err('');setTimeout(function(){P.focus()},60)}
+function close(){M.classList.remove('on');M.setAttribute('aria-hidden','true')}
+document.querySelectorAll('.cta').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open()})});
+document.getElementById('vbx').addEventListener('click',close);
+M.addEventListener('click',function(e){if(e.target===M)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function dg(){var d=String(P.value||'').replace(/\D/g,'');if(d.length>9&&d.indexOf('998')===0)d=d.slice(3);return d}
+function ok(d){return /^(20|33|50|55|61|62|65|66|67|69|70|71|72|73|74|75|76|77|78|79|80|87|88|90|91|92|93|94|95|97|98|99)\d{7}$/.test(d)&&!/^\d\d(\d)\1{6}$/.test(d)&&d.slice(2)!=='1234567'}
+P.addEventListener('input',function(){var d=dg().slice(0,12),o=d.slice(0,2);if(d.slice(2,5))o+=' '+d.slice(2,5);if(d.slice(5,7))o+=' '+d.slice(5,7);if(d.slice(7,9))o+=' '+d.slice(7,9);if(d.slice(9))o+=' '+d.slice(9);P.value=o;if(d.length===9)step('phone')});
+var RT='/vebinar/rahmat/?s='+encodeURIComponent(SLUG)+'&v='+encodeURIComponent(VAR)+'&sid='+encodeURIComponent(SID)+(PREV?'&p=1':'');
+F.addEventListener('submit',function(e){e.preventDefault();var d=dg();
+ if(d.length>9){err('Raqamda ortiqcha raqam bor. 9 ta raqam yozing: 90 123 45 67');return}
+ if(d.length!==9){err('Telefon raqamingizni to‘liq yozing (9 ta raqam)');return}
+ if(!ok(d)){err('Bunday raqam yo‘q. Raqamni tekshiring');return}
+ err('');B.disabled=true;var ph='+998'+d;
+ try{var s=JSON.parse(localStorage.getItem('vb_lead_sent')||'null');if(s&&s.p===ph&&s.s===SLUG&&Date.now()-s.t<7*864e5){location.href=RT;return}}catch(x){}
+ step('submit');var id=uid(),q=new URLSearchParams(location.search);
+ try{fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'',phone:ph,source:SRC,event_id:id,source_url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc'),utm_source:q.get('utm_source')||'',campaign_id:q.get('campaign_id')||q.get('utm_campaign')||'',adset_id:q.get('adset_id')||q.get('utm_term')||'',ad_id:q.get('ad_id')||q.get('utm_content')||''}),keepalive:true}).catch(function(){})}catch(x){}
+ try{localStorage.setItem('vb_lead_sent',JSON.stringify({p:ph,s:SLUG,t:Date.now()}))}catch(x){}
+ try{fbq('trackSingle',PID,'Lead',{content_name:SRC},{eventID:id})}catch(x){}
+ setTimeout(function(){location.href=RT},450)});
+})();</script><!--/VB-REG--></body></html>
