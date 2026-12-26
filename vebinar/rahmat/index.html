@@ -52,7 +52,7 @@ var busy=false;
 function openTg(auto){
   var ua=navigator.userAgent||'',an=/android/i.test(ua),ios=/iphone|ipad|ipod/i.test(ua);
   if(!auto){step('tgclick');tgEvent()}
-  if(!an&&!ios){location.href=WEB;return}
+  if(!an&&!ios){if(auto){step("mopen",{how:"web"});tgEvent()}location.href=WEB;return}
   if(busy)return;busy=true;var left=false,timer;
   function hid(){if(document.hidden&&!left){left=true;step('mopen',{how:'app'});tgEvent();stop()}}
   function stop(){busy=false;clearTimeout(timer);document.removeEventListener('visibilitychange',hid)}
