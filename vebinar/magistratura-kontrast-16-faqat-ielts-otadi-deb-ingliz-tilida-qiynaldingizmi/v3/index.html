@@ -244,10 +244,11 @@ d.querySelectorAll('i').forEach(function(e,j){e.className=j==i?'on':''})})})})()
 .vbm h3{margin:0;font:400 30px/1.05 'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .vbm h3 em{font-style:normal;color:var(--ac2,var(--ac,#7c3aed))}
 .vbm p.s{margin:8px 0 16px;font-size:14px;color:#555}
-.vbm .pr{display:flex;align-items:center;border:2px solid #ddd;border-radius:12px;overflow:hidden;background:#fff}
-.vbm .pr:focus-within{border-color:var(--ac,#7c3aed)}
-.vbm .pr span{padding:0 4px 0 14px;font:700 18px Montserrat,sans-serif;color:#111}
-.vbm .pr input{flex:1;min-width:0;border:0;outline:0;padding:14px 12px 14px 4px;font:700 18px Montserrat,sans-serif;color:#111;background:transparent}
+.vbm .pr{display:flex;align-items:center;overflow:hidden;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:#fff}
+.vbm .pr:focus-within{border-color:var(--ac,#7c3aed);box-shadow:0 0 0 3px rgba(0,0,0,.05)}
+.vbm .pr span{flex-shrink:0;border-right:1px solid rgba(0,0,0,.08);background:rgba(0,0,0,.03);padding:14px;font:600 17px Montserrat,sans-serif;color:#334155}
+.vbm .pr input{flex:1;min-width:0;border:0;outline:0;padding:14px;font:600 17px Montserrat,sans-serif;color:#0f172a;background:transparent}
+.vbm .pr input::placeholder{font-weight:400;color:#94a3b8}
 .vbm .er{margin:8px 0 0;color:#dc2626;font-size:13px;font-weight:600}
 .vbm .sb{margin-top:14px;width:100%;border:0;border-radius:12px;padding:15px 10px 13px;background:var(--btn,var(--ac,#7c3aed));color:#fff;font:400 24px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .vbm .sb:disabled{opacity:.6}
@@ -255,7 +256,7 @@ d.querySelectorAll('i').forEach(function(e,j){e.className=j==i?'on':''})})})})()
 </style>
 <div class="vbm" id="vbm" aria-hidden="true"><form class="cd" id="vbf" novalidate><button type="button" class="x" id="vbx" aria-label="Yopish">&times;</button>
 <h3>Bepul darsga <em>ro‘yxatdan o‘ting</em></h3><p class="s">Telefon raqamingizni yozing va bepul darsga qo‘shiling</p>
-<div class="pr"><span>+998</span><input id="vbp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="20"></div>
+<div class="pr"><span>+998</span><input id="vbp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="17" required></div>
 <p class="er" id="vbe" hidden></p><button class="sb" id="vbs" type="submit">Ro‘yxatdan o‘tish</button>
 <p class="nt">5·6·7-yanvar, soat 20:00 · onlayn · bepul</p></form></div>
 <script>(function(){
@@ -279,12 +280,11 @@ document.querySelectorAll('.cta').forEach(function(b){b.addEventListener('click'
 document.getElementById('vbx').addEventListener('click',close);
 M.addEventListener('click',function(e){if(e.target===M)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-function dg(){var d=String(P.value||'').replace(/\D/g,'');if(d.length>9&&d.indexOf('998')===0)d=d.slice(3);return d}
+function dg(){var d=String(P.value||'').replace(/\D/g,'');if(d.length>9&&d.indexOf('998')===0)d=d.slice(3);return d.slice(0,9)}
 function ok(d){return /^(20|33|50|55|61|62|65|66|67|69|70|71|72|73|74|75|76|77|78|79|80|87|88|90|91|92|93|94|95|97|98|99)\d{7}$/.test(d)&&!/^\d\d(\d)\1{6}$/.test(d)&&d.slice(2)!=='1234567'}
-P.addEventListener('input',function(){var d=dg().slice(0,12),o=d.slice(0,2);if(d.slice(2,5))o+=' '+d.slice(2,5);if(d.slice(5,7))o+=' '+d.slice(5,7);if(d.slice(7,9))o+=' '+d.slice(7,9);if(d.slice(9))o+=' '+d.slice(9);P.value=o;if(d.length===9)step('phone')});
+P.addEventListener('input',function(){err('');var a=String(P.value||'').replace(/\D/g,'');if(a.indexOf('998')===0&&a.length>9&&a.length<12){P.value=a;return}var d=dg(),o=d.slice(0,2);if(d.slice(2,5))o+=' '+d.slice(2,5);if(d.slice(5,7))o+=' '+d.slice(5,7);if(d.slice(7,9))o+=' '+d.slice(7,9);if(d.slice(9))o+=' '+d.slice(9);P.value=o;if(d.length===9)step('phone')});
 var RT='/vebinar/rahmat/?s='+encodeURIComponent(SLUG)+'&v='+encodeURIComponent(VAR)+'&sid='+encodeURIComponent(SID)+(PREV?'&p=1':'');
 F.addEventListener('submit',function(e){e.preventDefault();var d=dg();
- if(d.length>9){err('Raqamda ortiqcha raqam bor. 9 ta raqam yozing: 90 123 45 67');return}
  if(d.length!==9){err('Telefon raqamingizni to‘liq yozing (9 ta raqam)');return}
  if(!ok(d)){err('Bunday raqam yo‘q. Raqamni tekshiring');return}
  err('');B.disabled=true;var ph='+998'+d;
@@ -293,5 +293,5 @@ F.addEventListener('submit',function(e){e.preventDefault();var d=dg();
  try{fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'',phone:ph,source:SRC,event_id:id,source_url:location.href,fbp:ck('_fbp'),fbc:ck('_fbc'),utm_source:q.get('utm_source')||'',campaign_id:q.get('campaign_id')||q.get('utm_campaign')||'',adset_id:q.get('adset_id')||q.get('utm_term')||'',ad_id:q.get('ad_id')||q.get('utm_content')||''}),keepalive:true}).catch(function(){})}catch(x){}
  try{localStorage.setItem('vb_lead_sent',JSON.stringify({p:ph,s:SLUG,t:Date.now()}))}catch(x){}
  try{fbq('trackSingle',PID,'Lead',{content_name:SRC},{eventID:id})}catch(x){}
- setTimeout(function(){location.href=RT},450)});
+ setTimeout(function(){location.href=RT},80)});
 })();</script><!--/VB-REG--></body></html>
