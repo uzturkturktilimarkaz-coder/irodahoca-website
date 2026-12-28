@@ -34,9 +34,9 @@ h1 small{display:block;font-size:30px;color:#7c3aed;margin-top:4px}
 <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h1>Tabriklaymiz! 🎉<small>Siz ro‘yxatdan o‘tdingiz</small></h1>
 <div class="stp"><b class="t">Oxirgi qadam qoldi</b><p><b>Telegram kanalimizga o‘ting va obuna bo‘lib qo‘ying.</b> Dars havolasi va eslatmalar faqat o‘sha yerda bo‘ladi.</p></div>
-<div class="st">3 kunlik bepul onlayn dars<br>5·6·7-yanvar, soat 20:00</div>
 <a class="tg" id="tg" href="https://t.me/irodahoca/2544"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#229ED9" d="M5.4 11.7 17 7.2c.55-.2 1.02.13.84.95l-1.98 9.32c-.14.66-.54.82-1.09.51l-3.02-2.22-1.45 1.4c-.16.16-.3.3-.61.3l.22-3.08 5.6-5.06c.24-.22-.06-.34-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.17-.93z"/></svg>Telegramga o‘tish</a>
-<p class="n" id="nt"><span id="cd">3</span> soniyadan keyin Telegram o‘zi ochiladi</p>
+<p class="n">Kanalga o‘tish uchun tugmani bosing 👆</p>
+<div class="st">3 kunlik bepul onlayn dars<br>5·6·7-yanvar, soat 20:00</div>
 </div>
 <script>(function(){
 var CH='irodahoca',POST='2544',WEB='https://t.me/'+CH+'/'+POST,APP='resolve?domain='+CH+'&post='+POST;
@@ -49,19 +49,19 @@ var tc=0;function tgEvent(){if(tc||PREV||!SID)return;tc=1;post('/api/track',{eve
 step('rview');
 /* Telegram ILOVASIDA ochiladi (Instagram ichidagi brauzerda qolib ketmasin): Android — intent, iPhone — tg://; ochilmasa t.me */
 var busy=false;
-function openTg(auto){
+function openTg(){
   var ua=navigator.userAgent||'',an=/android/i.test(ua),ios=/iphone|ipad|ipod/i.test(ua);
-  if(!auto){step('tgclick');tgEvent()}
-  if(!an&&!ios){if(auto){step("mopen",{how:"web"});tgEvent()}location.href=WEB;return}
+  step('tgclick');tgEvent();
+  if(!an&&!ios){location.href=WEB;return}
   if(busy)return;busy=true;var left=false,timer;
   function hid(){if(document.hidden&&!left){left=true;step('mopen',{how:'app'});tgEvent();stop()}}
   function stop(){busy=false;clearTimeout(timer);document.removeEventListener('visibilitychange',hid)}
   document.addEventListener('visibilitychange',hid);
-  timer=setTimeout(function(){stop();if(!document.hidden&&!auto){step('mopen',{how:'web'});location.href=WEB}},an?1600:2500);
+  timer=setTimeout(function(){stop();if(!document.hidden){step('mopen',{how:'web'});location.href=WEB}},an?1600:2500);
   location.href=an?'intent://'+APP+'#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url='+encodeURIComponent(WEB)+';end':'tg://'+APP;
 }
-document.getElementById('tg').addEventListener('click',function(e){e.preventDefault();openTg(false)});
-var left3=3,cdE=document.getElementById('cd'),NT=document.getElementById('nt'),iv=setInterval(function(){left3--;if(left3>0){cdE.textContent=left3}else{clearInterval(iv);NT.textContent='Telegram ochilmasa, shu tugmani bosing';openTg(true)}},1000);
+document.getElementById('tg').addEventListener('click',function(e){e.preventDefault();openTg()});
+/* 2026-12-28 RAHBAR: avtomatik o'tkazish yo'q — odam tugmani o'zi bosadi */
 })();</script>
 <canvas id="cf"></canvas><script>(function(){
 var c=document.getElementById('cf'),x=c.getContext('2d'),W,H,P=[],C=['#f59e0b','#22c55e','#3b82f6','#ec4899','#a855f7','#facc15','#ffffff'];
