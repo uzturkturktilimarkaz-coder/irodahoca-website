@@ -141,9 +141,16 @@ document.head.appendChild(l)})()</script>
       if (fbc) q.push('fbc=' + fbc)
       if (testCode) q.push('test_event_code=' + encodeURIComponent(testCode))
 
-      var px = new Image(1, 1)
-      px.referrerPolicy = 'no-referrer-when-downgrade'
-      px.src = 'https://www.facebook.com/tr/?' + q.join('&')
+      // keepalive: sahifa tez yopilsa/qayta yuklansa ham signal uzilmaydi (2026-12-28, visit rate)
+      var pvUrl = 'https://www.facebook.com/tr/?' + q.join('&')
+      var pvImg = function () {
+        var px = new Image(1, 1)
+        px.referrerPolicy = 'no-referrer-when-downgrade'
+        px.src = pvUrl
+      }
+      if (window.fetch && window.Request && 'keepalive' in Request.prototype) {
+        fetch(pvUrl, { mode: 'no-cors', keepalive: true, credentials: 'include', referrerPolicy: 'no-referrer-when-downgrade' }).catch(pvImg)
+      } else pvImg()
       window.__IRODA_PV_BEACON__ = 1
     } catch (e) {}
   })()
