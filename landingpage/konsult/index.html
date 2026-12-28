@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
-<link rel="dns-prefetch" href="https://connect.facebook.net">
 <link rel="preconnect" href="https://www.facebook.com">
 <title>UZTURK — Turkiyada talaba bo'lish uchun bepul konsultatsiya</title>
 <meta name="description" content="Turk tili sertifikatini qo'lga kiriting va Turkiyaning nufuzli universitetlarida tahsil olish imkoniyatiga ega bo'ling. Bepul konsultatsiya uchun ro'yxatdan o'ting.">
@@ -22,19 +20,22 @@
 <link rel="preload" as="font" type="font/woff2" href="./fonts/manrope-700.woff2" crossorigin>
 <!-- Meta Pixel Code -->
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s);
-}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('set', 'autoConfig', false, '2613961429062390');
-fbq('init', '2613961429062390');
+/* Meta Pixel — fbevents.js YUKLANMAYDI (kurs sahifalari kabi, 2026-12-28 tezlik):
+   PageView va Lead facebook.com/tr ga yengil signal bilan + server (CAPI, /api/track) xuddi shu event_id bilan. */
+var __PID='2613961429062390';
 var __pvId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('pv-' + Date.now() + '-' + Math.random().toString(16).slice(2));
-    fbq('track', 'PageView', {}, { eventID: __pvId });
+function __ck(n){try{var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?m[1]:''}catch(e){return ''}}
+function __wc(n,v){try{document.cookie=n+'='+v+'; Max-Age=7776000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}}
+(function(){var p=__ck('_fbp');if(!/^fb\.\d\.\d{10,}\.\d+/.test(p)){var i=location.hostname.split('.').length-1;if(i<1)i=1;__wc('_fbp','fb.'+i+'.'+Date.now()+'.'+(Math.floor(Math.random()*2147483646)+1))}
+var c=__ck('_fbc'),id='';try{id=new URLSearchParams(location.search).get('fbclid')||''}catch(e){}
+if(id&&/^[A-Za-z0-9_-]+$/.test(id)&&(String(c).split('.')[3]||'')!==id)__wc('_fbc','fb.1.'+Date.now()+'.'+id)})();
+function __fbSend(ev,cd,eid){try{var q=['id='+__PID,'ev='+encodeURIComponent(ev),'dl='+encodeURIComponent(location.href),'rl='+encodeURIComponent(document.referrer||''),'if=false','ts='+Date.now()];
+if(eid)q.push('eid='+encodeURIComponent(eid));var p=__ck('_fbp');if(p)q.push('fbp='+p);var c=__ck('_fbc');if(c)q.push('fbc='+c);
+for(var k in cd||{})q.push('cd['+encodeURIComponent(k)+']='+encodeURIComponent(cd[k]));
+var u='https://www.facebook.com/tr/?'+q.join('&');if(ev!=='PageView'&&navigator.sendBeacon&&navigator.sendBeacon(u))return;
+var px=new Image(1,1);px.referrerPolicy='no-referrer-when-downgrade';px.src=u}catch(e){}}
+window.fbq=function(m){var a=Array.prototype.slice.call(arguments,1);if(m==='trackSingle')a=a.slice(1);else if(m!=='track'&&m!=='trackCustom')return;__fbSend(a[0],a[1],a[2]&&a[2].eventID)};
+__fbSend('PageView',null,__pvId);
     try {
       var __m = document.cookie.match(/(?:^|; )_fbp=([^;]*)/);
       var __fbp = __m ? decodeURIComponent(__m[1]) : '';
