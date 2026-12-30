@@ -36,6 +36,7 @@ function ok(d){return /^(20|33|50|55|61|62|65|66|67|69|70|71|72|73|74|75|76|77|7
 P.addEventListener('input',function(){err('');var a=String(P.value||'').replace(/\D/g,'');if(a.indexOf('998')===0&&a.length>9&&a.length<12){P.value=a;return}var d=dg(),o=d.slice(0,2);if(d.slice(2,5))o+=' '+d.slice(2,5);if(d.slice(5,7))o+=' '+d.slice(5,7);if(d.slice(7,9))o+=' '+d.slice(7,9);if(d.slice(9))o+=' '+d.slice(9);P.value=o;if(d.length===9)step('phone')});
 var RT='/vebinar/rahmat/?s='+encodeURIComponent(SLUG)+'&v='+encodeURIComponent(VAR)+'&sid='+encodeURIComponent(SID)+(PREV?'&p=1':'');
 F.addEventListener('submit',function(e){e.preventDefault();var d=dg();
+ if(!document.querySelector('.cta'))step('click'); /* forma ochiq turgan sahifa: yuborish tugmasi = "Tugma", bir tashrifda 1 marta */
  if(d.length!==9){err('Telefon raqamingizni to‘liq yozing (9 ta raqam)');return}
  if(!ok(d)){err('Bunday raqam yo‘q. Raqamni tekshiring');return}
  err('');B.disabled=true;var ph='+998'+d;
