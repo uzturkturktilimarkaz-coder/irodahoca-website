@@ -49,6 +49,9 @@ var tc=0;function tgEvent(){if(tc||PREV||!SID)return;tc=1;post('/api/track',{eve
 step('rview');
 /* Telegram ILOVASIDA ochiladi (Instagram ichidagi brauzerda qolib ketmasin): Android — intent, iPhone — tg://; ochilmasa t.me */
 var busy=false;
+/* 2027-01-02 sinov: Android'ning yarmi (sid oxirgi belgisi juft) intent o'rniga tg:// bilan ochadi. Bir marta ochilmasa, qayta bosishda eski usul. */
+var TG2=!PREV&&/[02468ace]$/i.test(SID);
+function tried(){try{var t=sessionStorage.getItem('tg2');sessionStorage.setItem('tg2','1');return !!t}catch(e){return false}}
 function openTg(){
   var ua=navigator.userAgent||'',an=/android/i.test(ua),ios=/iphone|ipad|ipod/i.test(ua);
   step('tgclick');tgEvent();
@@ -58,7 +61,7 @@ function openTg(){
   function stop(){busy=false;clearTimeout(timer);document.removeEventListener('visibilitychange',hid)}
   document.addEventListener('visibilitychange',hid);
   timer=setTimeout(function(){stop();if(!document.hidden){step('mopen',{how:'web'});location.href=WEB}},an?1600:2500);
-  location.href=an?'intent://'+APP+'#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url='+encodeURIComponent(WEB)+';end':'tg://'+APP;
+  location.href=an&&!(TG2&&!tried())?'intent://'+APP+'#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url='+encodeURIComponent(WEB)+';end':'tg://'+APP;
 }
 document.getElementById('tg').addEventListener('click',function(e){e.preventDefault();openTg()});
 /* 2026-12-28 RAHBAR: avtomatik o'tkazish yo'q — odam tugmani o'zi bosadi */
