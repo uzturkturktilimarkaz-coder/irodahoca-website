@@ -1,0 +1,38 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Iroda hoca · Turk tili</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/bebas-neue-latin-400-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/montserrat-latin-500-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/montserrat-latin-700-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/shablonlar/fonts/montserrat-latin-800-normal.woff2">
+<style>html,body{margin:0;background:#f4f4f4}html{visibility:hidden}</style></head><body>
+<script>
+(function(){
+var SLUG='0-dan-rasm-08-qidiruv',W=[1],WIN=1,K='ab:vb:'+SLUG,n=W.length,v=0,i,base='/vebinar/'+SLUG+'/';
+try{var q=+new URLSearchParams(location.search).get('v');if(q>=1&&q<=n)v=q}catch(e){}
+var preview=!!v;
+if(!v&&WIN)v=WIN;
+if(!v){try{var s=+localStorage.getItem(K);if(s>=1&&s<=n&&W[s-1]>0)v=s}catch(e){}}
+if(!v){var t=0;for(i=0;i<n;i++)t+=W[i];var r=Math.random()*t;for(i=0;i<n;i++){r-=W[i];if(r<0){v=i+1;break}}if(!v)v=1;try{localStorage.setItem(K,v)}catch(e){}}
+var VAR='v'+v,sid='',IMG=["/shablonlar/vebinar/rasm/08.webp"],HI=IMG[v-1]||'';
+if(HI){try{var pl=document.createElement('link');pl.rel='preload';pl.as='image';pl.href=HI;pl.setAttribute('fetchpriority','high');document.head.appendChild(pl);var pi=new Image();pi.src=HI}catch(e){}}
+try{sid=crypto.randomUUID()}catch(e){}
+if(!sid)sid='m-'+Date.now()+'-'+Math.random().toString(16).slice(2);
+var done={};
+function step(st){
+  if(preview||done[st])return;done[st]=1;
+  var b=JSON.stringify({step:st,sid:sid,source:'vebinar',path:'/vebinar/'+SLUG+'/',variant:VAR,ad_id:new URLSearchParams(location.search).get('ad_id')||new URLSearchParams(location.search).get('utm_content')||''});
+  try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/funnel',new Blob([b],{type:'application/json'})))return}catch(e){}
+  try{fetch('/api/funnel',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}catch(e){}
+}
+fetch(base+VAR+'/').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+  window.__ABV__=VAR;window.__ABSID__=sid;window.__ABPREV__=preview;
+  h=h.replace('<head>','<head><style id="fhide">html{visibility:hidden}</style>');
+  document.open();document.write(h);document.close();
+  var shown=false;function show(){if(shown)return;shown=true;var e=document.getElementById('fhide');if(e)e.remove();document.documentElement.style.visibility='visible'}
+  setTimeout(show,3000);
+  function himg(){var im=document.querySelector('.hero img,img');if(!im)return Promise.resolve();try{im.loading='eager';im.setAttribute('fetchpriority','high')}catch(e){}
+    var p=(im.complete&&im.naturalWidth)?Promise.resolve():new Promise(function(r){im.addEventListener('load',r);im.addEventListener('error',r)});
+    return p.then(function(){return im.decode?im.decode().catch(function(){}):0})}
+  try{Promise.all(['40px "Bebas Neue"','500 14px Montserrat','700 14px Montserrat','800 14px Montserrat'].map(function(f){return document.fonts.load(f)}).concat([himg()])).then(function(){requestAnimationFrame(function(){requestAnimationFrame(show)})},show)}catch(e){show()}
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cta'))step('click')},true);
+  step('view');
+}).catch(function(){location.replace(base+'v1/')});
+setTimeout(function(){document.documentElement.style.visibility='visible'},5000);
+})();
+</script></body></html>
